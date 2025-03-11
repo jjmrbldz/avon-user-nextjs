@@ -1,12 +1,14 @@
 'use client';
 
 import clsx from 'clsx';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { RadioGroup } from '@headlessui/react';
-import { product } from '@/app/data';
+import { ProductItemData } from '@/lib/types/Product';
 
-export function SizePicker() {
-  const [selectedSize, setSelectedSize] = useState(product.sizes[2]);
+export function SizePicker({data}: {data: ProductItemData[]}) {
+  const [selectedSize, setSelectedSize] = useState(data[0].variationOptionID);
+
+  console.log(data[0].variationOptionID)
 
   return (
     <div className="mt-8">
@@ -27,13 +29,13 @@ export function SizePicker() {
       >
         <RadioGroup.Label className="sr-only">Choose a size</RadioGroup.Label>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
-          {product.sizes.map((size) => (
+          {data.map((size) => (
             <RadioGroup.Option
-              key={size.name}
-              value={size}
+              key={size.variationOptionID}
+              value={size.variationOptionID}
               className={({ active, checked }) =>
                 clsx(
-                  size.inStock
+                  size.inStockQty > 0
                     ? 'cursor-pointer focus:outline-none'
                     : 'cursor-not-allowed opacity-25',
                   active ? 'ring-2 ring-slate-500 ring-offset-2' : '',
@@ -43,9 +45,9 @@ export function SizePicker() {
                   'flex items-center justify-center rounded-md border py-3 px-3 text-sm font-medium uppercase sm:flex-1',
                 )
               }
-              disabled={!size.inStock}
+              disabled={size.inStockQty > 0 ? false : true}
             >
-              <RadioGroup.Label as="span">{size.name}</RadioGroup.Label>
+              <RadioGroup.Label as="span">{size.variationOptionValue}</RadioGroup.Label>
             </RadioGroup.Option>
           ))}
         </div>

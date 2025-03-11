@@ -1,9 +1,10 @@
 import useSWR from 'swr'
 
-export default function getProducts(name?: string, id?: string) {
+export default function getProducts(id?: string) {
+  const url = id ? `/api/products?id=${id}` : '/api/products'
   const fetcher = async () => {
     try {
-      const res = await fetch('/api/products', {method: 'GET'});
+      const res = await fetch(url, {method: 'GET'});
 
       if (res.status === 200) {
         return await res.json();
@@ -16,5 +17,5 @@ export default function getProducts(name?: string, id?: string) {
     }
   }
 
- return useSWR('/api/products', fetcher);
+ return useSWR(url, fetcher);
 }

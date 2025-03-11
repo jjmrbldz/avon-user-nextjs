@@ -4,6 +4,11 @@ import clsx from 'clsx';
 import { useState } from 'react';
 import { RadioGroup } from '@headlessui/react';
 import { product } from '@/app/data';
+import { ProductItemData } from '@/lib/types/Product';
+
+interface Props {
+  productItems: ProductItemData[];
+}
 
 export function ColorPicker() {
   const [selectedColor, setSelectedColor] = useState(product.colors[0]);

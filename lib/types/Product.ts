@@ -17,7 +17,7 @@ export interface ProductInterface {
   categoryID: CategoryInterface['id'];
   name: string;
   description: string;
-  image: string;
+  image: string[];
   productItems: ProductItemData[];
 }
 
@@ -25,7 +25,7 @@ export interface ProductItemInterface {
   id?: number;
   productID?: ProductInterface['id'];
   variantID: VariantInterface['id'];
-  variantOptionID: VariantOptionInterface['id'];
+  // variantOptionID: VariantOptionInterface['id'];
   sku: string;
   inStockQty: number;
   image?: string;

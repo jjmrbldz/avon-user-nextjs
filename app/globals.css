@@ -1,3 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    --yarl__thumbnails_container_background_color: 'transparent';
+    --yarl__thumbnails_container_padding: 6px;
+}
+
+.yarl__thumbnails_wrapper {
+    @media (max-width: 1024px) {
+        min-height: 40vh;
+    }
+}

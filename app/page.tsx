@@ -1,16 +1,13 @@
-'use client'
-
 import { RelatedProducts } from "@/components/related-products";
 import { ProductCard } from "@/components/product-card";
 import getProducts from "@/lib/swr/products";
 import { ProductInterface } from "@/lib/types/Product";
+import { getProduct } from "./actions";
 
-export default function Home({
-  params,
-}: {
-  params: { code: string };
-}) {
-  const {data, isLoading}: {data: ProductInterface[], isLoading: boolean} = getProducts();
+export default async function Home() {
+  const data = await getProduct() as unknown as ProductInterface[];
+
+  console.log(data)
 
   return (
     <div className="bg-white">

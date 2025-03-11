@@ -1,7 +1,7 @@
 export interface VariantInterface {
-  id?: number | null;
-  name: string | null;
-  category_id: number | null;
+  id: number;
+  name: string;
+  category_id: number;
   category_name: string;
   options: VariantOptionInterface[];
 }
