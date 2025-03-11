@@ -2,7 +2,9 @@
 
 import Button from "@/components/button";
 import Input from "@/components/input";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 interface FormData {
   firstName: string;
@@ -15,6 +17,7 @@ interface FormData {
 }
 
 export default function Register() {
+  const router = useRouter();
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
     lastName: "",
@@ -46,7 +49,14 @@ export default function Register() {
         body: JSON.stringify(formData)
       });
 
+      const data = await res.json()
+
       console.log(res)
+      if (res.status === 200) {
+        router.push('/login');
+      } else {
+        toast.error(data.message)
+      }
     } catch (error) {
       console.error(error)
     }
