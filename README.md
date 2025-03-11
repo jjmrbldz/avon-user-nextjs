@@ -1,4 +1,4 @@
-<div align="center"><strong>Next.js 15 Avon E-Commerce</strong></div>
+<div align="center"><strong>Next.js 14 Avon E-Commerce</strong></div>
 <div align="center">Built with the Next.js App Router</div>
 
 ## Overview
