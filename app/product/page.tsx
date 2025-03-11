@@ -10,37 +10,16 @@ import { ProductDetails } from "@/components/product-details";
 import { Footer } from "@/components/footer";
 import { Materials } from "@/components/materials";
 import { ProductHeading } from "@/components/product-heading";
-import { Promo } from "@/components/promo";
-import {
-  precomputeFlags,
-  showFreeDeliveryBannerFlag,
-  showSummerBannerFlag,
-} from "@/flags";
-import { TopBanner } from "@/components/top-banner";
 
 export default async function Home({
   params,
 }: {
   params: { code: string };
 }) {
-  // passing params.code and precomputedFlags reads the precomputed result
-  // if you call showSummerBannerFlag() without any arguments it would decide
-  // within this page instead of reading the precomputed result
-  const showSummerBanner = await showSummerBannerFlag(
-    params.code,
-    precomputeFlags
-  );
-
-  const showFreeDeliveryBanner = await showFreeDeliveryBannerFlag(
-    params.code,
-    precomputeFlags
-  );
 
   return (
     <div className="bg-white">
-      {showFreeDeliveryBanner ? <TopBanner /> : null}
       <Header />
-      {showSummerBanner ? <Promo /> : null}
 
       <main className="mx-auto mt-8 max-w-2xl px-4 pb-16 sm:px-6 sm:pb-24 lg:max-w-7xl lg:px-8">
         <div className="lg:grid lg:auto-rows-min lg:grid-cols-12 lg:gap-x-8">
