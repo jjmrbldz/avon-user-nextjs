@@ -37,9 +37,9 @@ export default async function Product({
         <div className="mt-8 lg:col-span-5">
           <AddToCardForm data={data.productItems} />
 
-          <ProductDetails />
-          <Materials />
-          <Policies />
+          <ProductDetails description={data.description} />
+          {/* <Materials /> */}
+          {/* <Policies /> */}
         </div>
       </div>
 

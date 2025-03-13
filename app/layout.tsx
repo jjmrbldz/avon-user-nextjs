@@ -6,8 +6,8 @@ import { Footer } from "@/components/footer";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
-  title: "Shirt Shop",
-  description: "An example repository showing how to use Flags SDK in Next.js",
+  title: "Avon Pateros Shop",
+  description: "Shop the latest Avon beauty, skincare, and wellness products online at Avon Pateros. Enjoy exclusive deals, fast delivery, and hassle-free shopping. Glow with confidence today!"
 };
 
 export default function RootLayout({

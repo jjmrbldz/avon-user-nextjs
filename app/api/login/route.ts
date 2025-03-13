@@ -30,7 +30,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ message: "User not found" }, { status: 404 });
     }
 
-    const validPassword = await bcrypt.compare(password, user[0].password);
+    const validPassword = await bcrypt.compare(password, user[0]?.password ?? "");
 
     if (!validPassword) {
     return NextResponse.json({ message: "Incorrect password" }, {status: 400});

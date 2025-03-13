@@ -11,6 +11,8 @@ import {
 } from '@heroicons/react/24/outline';
 import { EuFlag } from './eu-flag';
 import { navigation } from '@/app/data';
+import AvonLogo from '@/assets/images/logo/Avon-Logo.png'
+import Image from 'next/image';
 
 export function Header() {
   return (
@@ -71,8 +73,8 @@ export function Header() {
 
             {/* Logo */}
             <a href="/" className="flex">
-              <span className="sr-only">Your Company</span>
-              <ShoppingBagIcon className="h-8 w-auto" />
+              <span className="sr-only">Avon Pateros</span>
+              <Image className="h-8 w-auto" src={AvonLogo} alt='Avon Logo'/>
             </a>
 
             <div className="flex flex-1 items-center justify-end">

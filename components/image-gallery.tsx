@@ -24,7 +24,7 @@ export function ImageGallery({image, description}: Props) {
   ))  : [];
   
   return (
-    <div className="mt-8 row-span-3 lg:col-span-7 lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:mt-0 relative">
+    <div className="mt-8 row-span-3 lg:col-span-7 lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:mt-0 relative lg:min-h-[70vh]">
       <h2 className="sr-only">Images</h2>
       <Lightbox 
         slides={productImage}
