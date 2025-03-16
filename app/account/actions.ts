@@ -2,7 +2,7 @@
 
 import { db } from "@/lib/db";
 import { Users } from "@/lib/types";
-import { ValidateToken } from "@/lib/actions";
+import { ValidateToken } from "../actions";
 
 export async function getUser() {
   const user =  await ValidateToken();

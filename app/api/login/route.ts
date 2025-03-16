@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { Users } from "@/lib/types";
 import jwt from "jsonwebtoken";
 import { cookies } from "next/headers";
+import { signJWT } from "@/app/actions";
 
 export async function POST(req: Request) {
   const connection = await db.getConnection();
@@ -36,12 +37,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ message: "Incorrect password" }, {status: 400});
     }
 
-    const token = jwt.sign({ id: user[0].id, username: user[0].username }, process.env.JWT_SECRET ?? "my_secret_key", {
-      expiresIn: "1h",
-    });
+    const token = await signJWT({ id: user[0].id, username: user[0].username })
+
+    // const token = jwt.sign({ id: user[0].id, username: user[0].username }, process.env.JWT_SECRET ?? "my_secret_key", {
+    //   expiresIn: "1h",
+    // });
 
     await connection.commit();
-    cookieStore.set('token', token);
+    // cookieStore.set('token', token);
 
     return NextResponse.json({ message: "Login successful", token }, {status: 200});
 

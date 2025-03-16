@@ -1,30 +1,39 @@
 import { NextRequest, NextResponse } from "next/server";
-import jwt from "jsonwebtoken";
+import { cookies } from "next/headers";
+import c from 'ansi-colors'
 
-const SECRET_KEY = process.env.JWT_SECRET || "my_secret_key";
-
-export function middleware(req: NextRequest) {
-  console.log('middleware is running')
+export async function middleware(req: NextRequest) {
   const protectedRoutes = ["/account"];
-  const token = req.cookies.get("token")?.value;
-  console.log(token, SECRET_KEY)
+  const cookieStore = await cookies();
+  const token = cookieStore.get("token")?.value;
+  
   if (token) {
-    if (req.nextUrl.pathname === '/login' || req.nextUrl.pathname === '/register') {
-      return NextResponse.redirect(new URL("/", req.url));
+    try {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/validateToken`, {
+        method: 'POST',
+        body: JSON.stringify(token)
+      });
+
+      if (res.status === 200) {
+        if (req.nextUrl.pathname === '/login' || req.nextUrl.pathname === '/register') {
+          return NextResponse.redirect(new URL("/", req.url));
+        } else {
+          return NextResponse.next();
+        }
+      } else {
+        cookieStore.delete('token');
+        return NextResponse.redirect(new URL("/login", req.url));
+      }
+    } catch (error) {
+      cookieStore.delete('token');
+      console.error(error);
+      return NextResponse.redirect(new URL("/login", req.url)); 
     }
   } else {
     if (protectedRoutes.some((route) => req.nextUrl.pathname.startsWith(route))) {
-      // Get token from cookies
-  
+      console.log(c.bgYellowBright.bold("[WARNING]:"), c.yellow.bold("🚫 Accessing Protected Route"), c.dim.italic("Redirecting to Login"));
       if (!token) {
         return NextResponse.redirect(new URL("/login", req.url));
-      }
-  
-      try {
-        jwt.verify(token, SECRET_KEY);
-        return NextResponse.next(); // Token is valid, allow request
-      } catch (error) {
-        return NextResponse.redirect(new URL("/login", req.url)); // Invalid token
       }
     }
     

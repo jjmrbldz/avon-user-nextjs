@@ -1,5 +1,9 @@
 import { db } from "@/lib/db";
 import { ProductInterface } from "@/lib/types/Product";
+import { cookies } from "next/headers";
+import jwt from "jsonwebtoken";
+import { redirect } from "next/navigation";
+
 
 export async function getProduct(id?: string) {
   const connection = await db.getConnection();
@@ -58,4 +62,42 @@ export async function getProduct(id?: string) {
     console.error(error);
     return null;
   }
+}
+
+export async function ValidateToken() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("token")?.value;
+
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/validateToken`, {
+      method: 'POST',
+      body: JSON.stringify(token),
+      headers: { 'Cookie': cookieStore.toString() }
+    });
+    const data = await res.json();
+
+    if (res.status === 200) {
+      return data;
+    } else {
+      redirect('/login');
+    }
+  } catch (error) {
+    console.error('Server Token validation error:', error)
+    redirect('/login');
+  }
+  
+}
+
+export async function signJWT(payload: object) {
+  const cookieStore = await cookies();
+  const token = jwt.sign(payload, process.env.JWT_SECRET ?? "my_secret_key", {
+    expiresIn: "23h",
+  });
+  cookieStore.set({
+    name: 'token',
+    value: token,
+    httpOnly: true,
+    path: '/'
+  });
+  return token;
 }

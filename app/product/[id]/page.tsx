@@ -2,23 +2,18 @@ import { Reviews } from "@/components/reviews";
 import { RelatedProducts } from "@/components/related-products";
 import { ProductDetailReviews } from "@/components/product-detail-reviews";
 import { ImageGallery } from "@/components/image-gallery";
-import { ColorPicker } from "@/components/color-picker";
-import { SizePicker } from "@/components/size-picker";
-import { Policies } from "@/components/policies";
 import { ProductDetails } from "@/components/product-details";
-import { Materials } from "@/components/materials";
 import { ProductHeading } from "@/components/product-heading";
 import { ProductInterface } from "@/lib/types/Product";
-import getProducts from "@/lib/swr/products";
 import { getProduct } from "../../actions";
 import AddToCardForm from "./form";
 
 export default async function Product({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const { id } = params;
+  const { id } = await params;
   // const {data, isLoading}: {data: ProductInterface, isLoading: boolean} = getProducts(id);
   const data = await getProduct(id) as ProductInterface;
   
