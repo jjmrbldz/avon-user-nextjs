@@ -1,8 +1,11 @@
+'use server'
+
 import { db } from "@/lib/db";
 import { ProductInterface } from "@/lib/types/Product";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { redirect } from "next/navigation";
+import { SelectProps } from "@/components/select";
 
 
 export async function getProduct(id?: string) {
@@ -91,7 +94,7 @@ export async function ValidateToken() {
 export async function signJWT(payload: object) {
   const cookieStore = await cookies();
   const token = jwt.sign(payload, process.env.JWT_SECRET ?? "my_secret_key", {
-    expiresIn: "23h",
+    expiresIn: "1d",
   });
   cookieStore.set({
     name: 'token',
@@ -100,4 +103,21 @@ export async function signJWT(payload: object) {
     path: '/'
   });
   return token;
+}
+
+export async function getCountryOptions(): Promise<SelectProps['options']> {
+  const connection = await db.getConnection();
+  
+  try {
+    const [countryOptions] = await connection.query(`SELECT * FROM country;`);
+
+
+    const countries = (countryOptions as any[]).map(item => ({label: item.name, value: item.id}))
+
+    return countries as SelectProps['options'];
+  } catch (error) {
+    return [] as SelectProps['options'];
+  } finally {
+    connection.release();
+  }
 }

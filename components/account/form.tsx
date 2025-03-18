@@ -1,27 +1,20 @@
 'use client'
 
-import { Users } from "@/lib/types";
+import { InformationFormData, Users } from "@/lib/types";
 import { useState } from "react";
 import Input from "../input";
 import Button from "../button";
 import { updateUser } from "@/app/account/actions";
+import { toast } from "sonner";
 // import { updateUser } from "@/app/account/actions";
-
-interface FormData {
-  username: string;
-  firstName: string;
-  lastName: string;
-  emailAddress: string;
-  phoneNumber: string;
-  password?: string | null;
-}
 
 export default function InformationForm({
   data, 
 }: {
   data: Users | null, 
 }) {
-  const [formData, setFormData] = useState<FormData>({
+  const [formData, setFormData] = useState<InformationFormData>({
+    id: data?.id ?? 0,
     username: data?.username ?? "",
     firstName: data?.firstName ?? "",
     lastName: data?.lastName ?? "",
@@ -42,17 +35,19 @@ export default function InformationForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(e)
+    setLoading(true)
     if (data) {
-      const update = await updateUser({id: data.id, ...formData});
+      const res = await updateUser(formData);
+      toast[res.success ? 'success' : 'error'](res.message);
     }
+    setLoading(false);
   }
 
   return (
     <form onSubmit={handleSubmit}>
       <div className="mb-4">
         <div className="text-sm/6 font-medium">Username</div>
-        <Input name="username" type="text" minLength={8} value={formData.username} onChange={handleChange} disabled />
+        <Input name="username" type="text" minLength={8} value={formData.username} onChange={handleChange} />
       </div>
       <div className="mb-4">
         <div className="text-sm/6 font-medium">Password</div>

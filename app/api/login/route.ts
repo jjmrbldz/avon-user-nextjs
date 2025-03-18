@@ -14,13 +14,10 @@ export async function POST(req: Request) {
     const cookieStore = await cookies();
     const { username, password } = await req.json();
 
-    // Validate input
     if ( !username || !password ) {
       return NextResponse.json({ message: "Please complete all fields" }, { status: 400 });
     }
 
-
-    // Check if user already exists
     const [row] = await connection.query("SELECT * FROM users WHERE username = ?", [username]);
 
     const user = row as unknown as Users[];
