@@ -112,7 +112,7 @@ export function Header({cartLength}: {cartLength: number}) {
                     className="h-6 w-6 flex-shrink-0 text-gray-400 group-hover:text-gray-500"
                     aria-hidden="true"
                   />
-                  <span className="ml-1 text-xs font-medium bg-gray-700 text-white circle group-hover:text-gray-800 rounded-full flex items-center justify-center w-4 h-4">
+                  <span className="ml-1 text-xs font-medium bg-gray-700 text-white circle rounded-full flex items-center justify-center w-4 h-4">
                     {cartLength}
                   </span>
                   <span className="sr-only">items in cart, view bag</span>
