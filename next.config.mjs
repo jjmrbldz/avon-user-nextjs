@@ -2,6 +2,18 @@
 // import withVercelToolbar from '@vercel/toolbar/plugins/next';
 
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        // protocol: 'http',
+        hostname: 'localhost',
+        // port: '',
+        // pathname: '/account123/**',
+        // search: '',
+      },
+    ],
+  },
+};
 
 export default nextConfig;

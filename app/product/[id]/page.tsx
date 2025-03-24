@@ -1,12 +1,6 @@
-import { Reviews } from "@/components/reviews";
-import { RelatedProducts } from "@/components/related-products";
-import { ProductDetailReviews } from "@/components/product-detail-reviews";
-import { ImageGallery } from "@/components/image-gallery";
-import { ProductDetails } from "@/components/product-details";
-import { ProductHeading } from "@/components/product-heading";
 import { ProductInterface } from "@/lib/types/Product";
 import { getProduct } from "../../actions";
-import AddToCardForm from "./form";
+import ProductItemPage from "@/components/product/product-item-page";
 
 export default async function Product({
   params,
@@ -19,27 +13,7 @@ export default async function Product({
   
   console.log(data)
   
-  return data && (
-    <div className="bg-white">
-      <div className="lg:grid lg:auto-rows-min lg:grid-cols-12 lg:gap-x-8">
-        <div className="lg:col-span-5 lg:col-start-8">
-          <ProductHeading name={data.name} price={data.productItems[0].price} />
-          <ProductDetailReviews />
-        </div>
-
-        <ImageGallery image={data.image} description={data.description} />
-
-        <div className="mt-8 lg:col-span-5">
-          <AddToCardForm data={data.productItems} />
-
-          <ProductDetails description={data.description} />
-          {/* <Materials /> */}
-          {/* <Policies /> */}
-        </div>
-      </div>
-
-      <Reviews />
-      <RelatedProducts />
-    </div>
+  return (
+    <ProductItemPage data={data} />
   );
 }

@@ -1,41 +1,45 @@
 'use client';
 
 import clsx from 'clsx';
-import { useEffect, useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { RadioGroup } from '@headlessui/react';
-import { ProductItemData } from '@/lib/types/Product';
+import { ProductItemData, ProductItemInterface } from '@/lib/types/Product';
 
-export function SizePicker({data}: {data: ProductItemData[]}) {
-  const [selectedSize, setSelectedSize] = useState(data[0].variationOptionID);
+export function VariantPicker({
+  data,
+  onChange,
+}: {
+  data: ProductItemData[];
+  onChange?: (id: number) => void;
+}) {
+  const [selectedItem, seSelectedItem] = useState<ProductItemInterface['id'] | undefined>(0);
 
-  console.log(data[0].variationOptionID)
+  const handleChange = (value: number) => {
+    seSelectedItem(value);
+    onChange?.(value);
+  };
+
 
   return (
     <div className="mt-8">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-medium text-gray-900">Size</h2>
-        <a
-          href="#"
-          className="text-sm font-medium text-slate-600 hover:text-slate-500"
-        >
-          See sizing chart
-        </a>
+        <h2 className="text-sm font-medium text-gray-900">Variant</h2>
       </div>
 
       <RadioGroup
-        value={selectedSize}
-        onChange={setSelectedSize}
+        value={selectedItem}
+        onChange={(value) => handleChange(value)}
         className="mt-2"
       >
-        <RadioGroup.Label className="sr-only">Choose a size</RadioGroup.Label>
+        <RadioGroup.Label className="sr-only">Choose variant</RadioGroup.Label>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
-          {data.map((size) => (
+          {data.map((item) => (
             <RadioGroup.Option
-              key={size.variationOptionID}
-              value={size.variationOptionID}
+              key={item.productItemID}
+              value={item.productItemID}
               className={({ active, checked }) =>
                 clsx(
-                  size.inStockQty > 0
+                  item.inStockQty > 0
                     ? 'cursor-pointer focus:outline-none'
                     : 'cursor-not-allowed opacity-25',
                   active ? 'ring-2 ring-slate-500 ring-offset-2' : '',
@@ -45,9 +49,9 @@ export function SizePicker({data}: {data: ProductItemData[]}) {
                   'flex items-center justify-center rounded-md border py-3 px-3 text-sm font-medium uppercase sm:flex-1',
                 )
               }
-              disabled={size.inStockQty > 0 ? false : true}
+              disabled={item.inStockQty > 0 ? false : true}
             >
-              <RadioGroup.Label as="span">{size.variationOptionValue}</RadioGroup.Label>
+              <RadioGroup.Label as="span">{item.variationOptionValue}</RadioGroup.Label>
             </RadioGroup.Option>
           ))}
         </div>

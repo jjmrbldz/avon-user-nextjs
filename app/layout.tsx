@@ -4,21 +4,29 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Toaster } from "sonner";
+import getCartItems from "./cart/actions";
+import { cookies } from "next/headers";
 
 export const metadata: Metadata = {
   title: "Avon Pateros Shop",
   description: "Shop the latest Avon beauty, skincare, and wellness products online at Avon Pateros. Enjoy exclusive deals, fast delivery, and hassle-free shopping. Glow with confidence today!"
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const cartItems = await getCartItems();
+  let cartLength: number = 0;
+  if (cookieStore.get('token')?.value && cartItems) {
+     cartLength = cartItems?.length;
+  }
   return (
     <html lang="en">
       <body className="">
-        <Header />
+        <Header cartLength={cartLength} />
         <main className="mx-auto mt-8 max-w-2xl px-4 pb-16 sm:px-6 sm:pb-24 lg:max-w-7xl lg:px-8">
           {children}
         </main>
