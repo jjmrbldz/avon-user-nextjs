@@ -58,7 +58,7 @@ export async function getUser() {
     );
 
     if ((result as Users[]).length === 0) return null;
-    console.log((result as Users[])[0])
+    // console.log((result as Users[])[0])
     return (result as Users[])[0];
   } catch (error) {
     console.error("Error getting user:", error);

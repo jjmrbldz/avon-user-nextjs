@@ -96,7 +96,7 @@ export default function Register() {
         </div>
         <div className="mb-4">
           <div className="text-sm/6 font-medium">Username</div>
-          <Input name="username" type="text" minLength={8} onChange={handleChange} required />
+          <Input name="username" type="text" minLength={6} onChange={handleChange} required />
         </div>
         <div className="mb-4">
           <div className="text-sm/6 font-medium">Password</div>

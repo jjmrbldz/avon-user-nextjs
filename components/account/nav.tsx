@@ -9,6 +9,7 @@ export default function Nav() {
     <nav className='flex gap-4 mb-4'>
       <Link href="/account/information" className={`${pathName === '/account/information' ? 'font-bold border-black' : 'border-transparent'} p-2 border-b-2 border-solid`}>Information</Link>
       <Link href="/account/address"  className={`${pathName === '/account/address' ? 'font-bold border-black' : 'border-transparent'} p-2 border-b-2 border-solid`}>Address</Link>
+      <Link href="/account/payment-methods"  className={`${pathName === '/account/payment-methods' ? 'font-bold border-black' : 'border-transparent'} p-2 border-b-2 border-solid`}>Payment Method</Link>
     </nav>
   )
 }

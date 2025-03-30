@@ -9,9 +9,10 @@ export interface SelectProps {
   value: string | number;
   onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
   placeholder?: string;
+  disabled?: boolean;
 }
 
-export default function Select({ options, value, onChange, name, placeholder = 'Select an option' }: SelectProps) {
+export default function Select({ options, value, onChange, name, placeholder = 'Select an option', disabled = false }: SelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const selectRef = React.useRef<HTMLSelectElement | null>(null);
 
@@ -20,7 +21,6 @@ export default function Select({ options, value, onChange, name, placeholder = '
       selectRef.current.value = option.value;
       const event = new Event("change", { bubbles: true }) as unknown as React.ChangeEvent<HTMLSelectElement>;
       Object.defineProperty(event, "target", { writable: false, value: selectRef.current });
-
       onChange(event);
     }
     setIsOpen(false);
@@ -28,7 +28,7 @@ export default function Select({ options, value, onChange, name, placeholder = '
 
   return (
     <div className="relative w-full">
-      <select ref={selectRef} name={name} style={{ display: "none" }}>
+      <select ref={selectRef} name={name} style={{ display: "none" }} disabled={disabled}>
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>
             {opt.label}
@@ -38,13 +38,16 @@ export default function Select({ options, value, onChange, name, placeholder = '
 
       <button
         type="button"
-        className="w-full flex justify-between items-center px-4 py-2 bg-white border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
-        onClick={() => setIsOpen(!isOpen)}
+        className={`w-full flex justify-between items-center px-4 py-2 border rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none ${
+          disabled ? 'bg-gray-200 text-gray-500 cursor-not-allowed' : 'bg-white border-gray-300'
+        }`}
+        onClick={() => !disabled && setIsOpen(!isOpen)}
+        disabled={disabled}
       >
         <span>{value ? options.find((o) => o.value == value)?.label : placeholder}</span>
         <ChevronDownIcon className="w-4 h-4" />
       </button>
-      {isOpen && (
+      {isOpen && !disabled && (
         <ul className="absolute left-0 mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-md z-10 max-h-[200px] overflow-y-auto">
           {options.map((option) => (
             <li

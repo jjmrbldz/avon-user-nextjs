@@ -13,6 +13,7 @@ import { EuFlag } from './eu-flag';
 import { navigation } from '@/app/data';
 import AvonLogo from '@/assets/images/logo/Avon-Logo.png'
 import Image from 'next/image';
+import Link from 'next/link';
 
 export function Header({cartLength}: {cartLength: number}) {
   return (
@@ -72,10 +73,10 @@ export function Header({cartLength}: {cartLength: number}) {
             </Popover.Group>
 
             {/* Logo */}
-            <a href="/" className="flex">
+            <Link href="/" className="flex">
               <span className="sr-only">Avon Pateros</span>
               <Image className="h-8 w-auto" src={AvonLogo} alt='Avon Logo'/>
-            </a>
+            </Link>
 
             <div className="flex flex-1 items-center justify-end">
               {/* <a
@@ -97,17 +98,17 @@ export function Header({cartLength}: {cartLength: number}) {
               </a>
 
               {/* Account */}
-              <a
+              <Link
                 href="/account"
                 className="p-2 text-gray-400 hover:text-gray-500 lg:ml-4"
               >
                 <span className="sr-only">Account</span>
                 <UserIcon className="h-6 w-6" aria-hidden="true" />
-              </a>
+              </Link>
 
               {/* Cart */}
               <div className="ml-4 flow-root lg:ml-6">
-                <a href="#" className="group -m-2 flex items-center p-2 relative">
+                <Link href="/cart" className="group -m-2 flex items-center p-2 relative">
                   <ShoppingCartIcon
                     className="h-6 w-6 flex-shrink-0 text-gray-400 group-hover:text-gray-500"
                     aria-hidden="true"
@@ -116,7 +117,7 @@ export function Header({cartLength}: {cartLength: number}) {
                     {cartLength}
                   </span>
                   <span className="sr-only">items in cart, view bag</span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>

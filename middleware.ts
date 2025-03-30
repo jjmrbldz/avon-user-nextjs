@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import c from 'ansi-colors'
 
 export async function middleware(req: NextRequest) {
-  const protectedRoutes = ["/account"];
+  const protectedRoutes = ["/account", "/cart"];
   const cookieStore = await cookies();
   const token = cookieStore.get("token")?.value;
   

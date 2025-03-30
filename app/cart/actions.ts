@@ -49,7 +49,7 @@ export default async function getCartItems(): Promise<CartItem[] | null> {
       ...row,
       image: row.image ? JSON.parse(row.image) : [],
     }));
-
+    // console.log('Cart Items', formattedRows)
     return formattedRows;
 
   } catch (error) {

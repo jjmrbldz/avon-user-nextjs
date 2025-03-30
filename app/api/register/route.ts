@@ -51,9 +51,14 @@ export async function POST(req: Request) {
       [userId, firstName, lastName, email, phoneNumber]
     );
 
+    await connection.query(
+      "INSERT INTO payment_method (user_id, payment_type_id, is_default) VALUES (?, ?, ?)",
+      [userId, 1, true]
+    );
+
     await connection.commit(); // Commit transaction
 
-    return NextResponse.json({ message: "User registered successfully" }, { status: 201 });
+    return NextResponse.json({ message: "User registered successfully" }, { status: 200 });
 
   } catch (error) {
     await connection.rollback();

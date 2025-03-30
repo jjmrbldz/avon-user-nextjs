@@ -1,4 +1,4 @@
-import { UserAddress } from "../types";
+import { UserAddress, UserPaymentMethod } from "../types";
 
 export interface ActionResult {
   message: string;
@@ -6,3 +6,4 @@ export interface ActionResult {
 }
 
 export interface UpdateDefaultAddressAction extends Pick<UserAddress, | "addressID" | "isDefault"> {}
+export interface UpdateDefaultPaymentMethodAction extends Pick<UserPaymentMethod, | "paymentMethodID" | "isDefault"> {}

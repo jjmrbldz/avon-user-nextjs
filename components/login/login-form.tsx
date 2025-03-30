@@ -46,7 +46,8 @@ export default function LoginForm() {
       const data = await res.json()
 
       if (res.status === 200) {
-        router.push('/');
+        // router.push('/');
+        window.location.href = '/'
       } else {
         toast.error(data.message)
       }

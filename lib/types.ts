@@ -51,3 +51,21 @@ export type AddressFormData =  Pick<
 > & Partial<{
   addressID: UserAddress['addressID'];
 }>
+
+export interface UserPaymentMethod {
+  paymentMethodID: number;
+  userID: Users['id'];
+  paymentTypeID: number;
+  isDefault: boolean;
+  value: string;
+  accountNumber: string;
+}
+
+export type PaymentMethodFormData =  Pick<
+  UserPaymentMethod,
+  // | "isDefault"
+  | "paymentTypeID"
+  | "accountNumber"
+> & Partial<{
+  paymentMethodID: UserPaymentMethod['paymentMethodID'];
+}>

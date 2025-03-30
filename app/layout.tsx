@@ -18,10 +18,10 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const cookieStore = await cookies();
-  const cartItems = await getCartItems();
   let cartLength: number = 0;
-  if (cookieStore.get('token')?.value && cartItems) {
-     cartLength = cartItems?.length;
+  if (cookieStore.get('token')?.value) {
+      const cartItems = await getCartItems();
+     cartLength = cartItems ? cartItems?.length : 0;
   }
   return (
     <html lang="en">
