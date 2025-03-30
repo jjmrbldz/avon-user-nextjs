@@ -1,10 +1,14 @@
 import { getUser } from "@/app/account/actions";
+import { getPaymentMethod } from "@/app/account/payment-methods/[paymentID]/actions";
 import getCartItems from "@/app/cart/actions";
 import DefaultAddress from "@/components/checkout/default-address";
+import PaymentMethods from "@/components/checkout/paymen-methods";
+import { UserPaymentMethod } from "@/lib/types";
 
 export default async function CheckoutPage() {
   const user = await getUser();
   const orders = await getCartItems();
+  const paymentMethods = await getPaymentMethod() as unknown as UserPaymentMethod[];
 
   const total = orders && orders.length > 0 && orders.reduce((acc, { totalPrice }) => {
     acc += totalPrice; // Accumulate the totalPrice
@@ -48,21 +52,7 @@ export default async function CheckoutPage() {
       
       {/* Payment Methods Section */}
       <div>
-        <h2 className="text-xl font-semibold mb-2">Payment Method</h2>
-        <div className="space-y-2">
-          <label className="flex items-center space-x-2 cursor-pointer">
-            <input type="radio" name="payment" className="form-radio" />
-            <span>Credit Card</span>
-          </label>
-          <label className="flex items-center space-x-2 cursor-pointer">
-            <input type="radio" name="payment" className="form-radio" />
-            <span>PayPal</span>
-          </label>
-          <label className="flex items-center space-x-2 cursor-pointer">
-            <input type="radio" name="payment" className="form-radio" />
-            <span>Cash on Delivery</span>
-          </label>
-        </div>
+        <PaymentMethods data={paymentMethods} />
       </div>
       
       {/* Checkout Button */}
