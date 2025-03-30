@@ -24,7 +24,7 @@ export default function PaymentMethods({data}:{data: UserPaymentMethod[]}) {
       </div>
       <div className="space-y-2">
         {data && data.map(item => (
-          <label className="flex items-center space-x-2 cursor-pointer">
+          <label key={item.paymentMethodID} className="flex items-center space-x-2 cursor-pointer">
             <input 
               type="radio" 
               name="payment" 

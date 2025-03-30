@@ -26,7 +26,7 @@ export default async function CheckoutPage() {
         <h2 className="text-xl font-semibold mb-2">Order Summary</h2>
         <div className="space-y-3">
         {orders && orders?.map(item => (
-          <div className="flex justify-between">
+          <div key={item.cartItemID} className="flex justify-between">
             <p>{item.name} 1</p>
             <p className="font-semibold">₱ {item.price}</p>
           </div>
