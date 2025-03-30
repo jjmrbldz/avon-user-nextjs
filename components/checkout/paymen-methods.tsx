@@ -20,7 +20,7 @@ export default function PaymentMethods({data}:{data: UserPaymentMethod[]}) {
     <>
       <div className="flex justify-between">
         <h2 className="text-xl font-semibold mb-2">Payment Method</h2>
-        <button className="text-blue-600 hover:underline" onClick={() => router.push('/account/address')} >Change</button>
+        <button className="text-blue-600 hover:underline" onClick={() => router.push('/account/payment-methods')} >Change</button>
       </div>
       <div className="space-y-2">
         {data && data.map(item => (
