@@ -25,13 +25,21 @@ export default function AddToCardForm({data, setSelectedPrice}: Props) {
     productItemID: 0,
     quantity: 0
   });
+  const [inStockQty, setInStockQty] = useState<number>(data.productItems.reduce((acc, {inStockQty}) => {
+    acc += inStockQty;
+    return acc;
+  }, 0))
 
   const handleChange = (value: number, name: keyof CartPayload) => {
     setFormdata((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
+      quantity: 0
     }))
-
+    console.log(value)
+    if (name == 'productItemID') {
+      setInStockQty(data.productItems.find(item => item.productItemID == value)?.inStockQty || 0)
+    }
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -65,12 +73,13 @@ export default function AddToCardForm({data, setSelectedPrice}: Props) {
     <form onSubmit={handleSubmit}>
       <VariantPicker data={data.productItems} onChange={(value) => handleChange(value, "productItemID")} />
       <ProductQuantityInput
-        remainingStock={10}
+        remainingStock={inStockQty}
         onChange={(value) => handleChange(value, "quantity")}
       />
       <button
         type="submit"
         className="mt-8 flex w-full items-center justify-center rounded-md border border-transparent bg-slate-600 px-8 py-3 text-base font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
+        disabled={inStockQty < 1}
       >
         Add to cart
       </button>

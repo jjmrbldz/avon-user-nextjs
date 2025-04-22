@@ -1,5 +1,5 @@
 import { MinusIcon, PlusIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface ProductQuantityInputProps {
   remainingStock: number;
@@ -19,10 +19,17 @@ const ProductQuantityInput: React.FC<ProductQuantityInputProps> = ({
     onChange?.(value);
   };
 
+  useEffect(() => {
+    if (remainingStock) {
+      setQuantity(1);
+    }
+  }, [remainingStock])
+
   return (
     <div className="mt-8">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center gap-2">
         <h2 className="text-sm font-medium text-gray-900">Quantity</h2>
+        <div className="text-sm font-medium text-gray-400">In stock: {remainingStock}</div>
       </div>
       <div className="flex items-center space-x-2 mt-2">
         <button

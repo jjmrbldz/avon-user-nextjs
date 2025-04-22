@@ -20,10 +20,16 @@ export async function getProduct(id?: string) {
         p.category_id AS categoryID,
         p.image,
         c.name AS categoryName,
+        p.created_by AS createdByID,
+        MAX(uc.first_name) AS createdByFName,
+        MAX(uc.last_name) AS createdByLName,
         COALESCE(
           IF(COUNT(pi.id) = 0, JSON_ARRAY(), 
             JSON_ARRAYAGG(
               JSON_OBJECT(
+                'createdByID', p.created_by,
+                'createdByFName', uc.first_name,
+                'createdByLName', uc.last_name,
                 'productID', p.id,
                 'categoryID', p.category_id,
                 'variantID', v.id,
@@ -41,6 +47,8 @@ export async function getProduct(id?: string) {
         ) AS productItems
       FROM product p
       JOIN category c ON p.category_id = c.id
+      LEFT JOIN users u ON u.id = p.created_by
+      LEFT JOIN user_contact uc ON uc.user_id = u.id
       LEFT JOIN product_item pi ON pi.product_id = p.id
       LEFT JOIN product_configuration pc ON pc.product_item_id = pi.id
       LEFT JOIN variation_option vo ON pc.variation_option_id = vo.id

@@ -20,7 +20,7 @@ export default function ProductItemPage({data}: Props) {
     <div className="bg-white">
       <div className="lg:grid lg:auto-rows-min lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-5 lg:col-start-8">
-          <ProductHeading name={data.name} price={data.productItems[0].price} selectedPrice={selectedPrice} />
+          <ProductHeading name={data.name} price={data.productItems[0].price} selectedPrice={selectedPrice} createdByFName={data.createdByFName} />
           <ProductDetailReviews />
         </div>
 

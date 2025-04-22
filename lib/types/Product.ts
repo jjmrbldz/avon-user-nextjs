@@ -9,6 +9,7 @@ export interface ProductItemData extends ProductItemInterface {
   productID: ProductInterface['id'];
   categoryID: ProductInterface['categoryID'];
   name: ProductInterface['name'];
+  createdByFName: ProductInterface['createdByFName'];
 }
 
 export interface ProductInterface {
@@ -18,6 +19,7 @@ export interface ProductInterface {
   name: string;
   description: string;
   image: string[];
+  createdByFName: string;
   productItems: ProductItemData[];
 }
 
