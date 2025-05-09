@@ -1,17 +1,19 @@
 import { ProductInterface } from "@/lib/types/Product";
 import { getProduct } from "../../actions";
 import ProductItemPage from "@/components/product/product-item-page";
+import { logViewProduct } from "./actions";
 
 export default async function Product({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const { id } = await params;
+  const query = await params;
   // const {data, isLoading}: {data: ProductInterface, isLoading: boolean} = getProducts(id);
-  const data = await getProduct(id) as ProductInterface;
-  
-  console.log(data)
+  const data = await getProduct(query) as ProductInterface;
+  const logView = await logViewProduct(query.id);
+
+  console.log(logView)
   
   return (
     <ProductItemPage data={data} />

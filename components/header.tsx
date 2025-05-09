@@ -14,8 +14,17 @@ import { navigation } from '@/app/data';
 import AvonLogo from '@/assets/images/logo/Avon-Logo.png'
 import Image from 'next/image';
 import Link from 'next/link';
+import { CategoryInterface } from '@/lib/types/Category';
+import { useRouter } from 'next/navigation';
 
-export function Header({cartLength}: {cartLength: number}) {
+export function Header({
+  cartLength,
+  categories,
+}: {
+  cartLength: number;
+  categories: CategoryInterface[];
+}) {
+  const router = useRouter();
   return (
     <header className="relative bg-white">
       <nav aria-label="Top" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -42,7 +51,7 @@ export function Header({cartLength}: {cartLength: number}) {
             {/* Flyout menus */}
             <Popover.Group className="hidden lg:block lg:flex-1 lg:self-stretch">
               <div className="flex h-full space-x-8">
-                {navigation.categories.map((category) => (
+                {categories.slice(0, 4).map((category) => (
                   <Popover key={category.name} className="flex">
                     {({ open }) => (
                       <>
@@ -54,6 +63,9 @@ export function Header({cartLength}: {cartLength: number}) {
                                 : 'text-gray-700 hover:text-gray-800',
                               'relative z-10 flex items-center justify-center text-sm font-medium transition-colors duration-200 ease-out',
                             )}
+                            onClick={() => {
+                              router.push(`/?catID=${category.id}`)
+                            }}
                           >
                             {category.name}
                             <span

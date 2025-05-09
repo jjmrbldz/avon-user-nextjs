@@ -6,11 +6,14 @@ import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { redirect } from "next/navigation";
 import { SelectProps } from "@/components/select";
+import { CategoryInterface } from "@/lib/types/Category";
 
 
-export async function getProduct(id?: string) {
+export async function getProduct({id, catID}: {id?: string; catID?: string}) {
   const connection = await db.getConnection();
   const productId = id;
+  const categoryID = catID;
+  console.log('CAT ID', categoryID)
   try {
     const [result] = await connection.execute(`
       SELECT 
@@ -54,9 +57,10 @@ export async function getProduct(id?: string) {
       LEFT JOIN variation_option vo ON pc.variation_option_id = vo.id
       LEFT JOIN variation v ON v.id = vo.variation_id
       ${productId ? "WHERE p.id = ?" : ""}
+      ${categoryID ? "WHERE c.id = ?" : ""}
       GROUP BY p.id;
     `,
-    productId ? [productId] : []);
+    productId || categoryID ? [productId || categoryID] : []);
 
     connection.release();
 
@@ -75,7 +79,7 @@ export async function getProduct(id?: string) {
   }
 }
 
-export async function ValidateToken() {
+export async function ValidateToken(shouldRedirect = true) {
   const cookieStore = await cookies();
   const token = cookieStore.get("token")?.value;
 
@@ -90,11 +94,15 @@ export async function ValidateToken() {
     if (res.status === 200) {
       return data;
     } else {
-      redirect('/login');
+      if (shouldRedirect) {
+        redirect('/login');
+      }
     }
   } catch (error) {
-    console.error('Server Token validation error:', error)
-    redirect('/login');
+    console.error('Server Token validation error:', error);
+    if (shouldRedirect) {
+      redirect('/login');
+    }
   }
   
 }
@@ -125,6 +133,23 @@ export async function getCountryOptions(): Promise<SelectProps['options']> {
     return countries as SelectProps['options'];
   } catch (error) {
     return [] as SelectProps['options'];
+  } finally {
+    connection.release();
+  }
+}
+
+export async function getCategories(): Promise<CategoryInterface[]> {
+   const connection = await db.getConnection();
+  try {
+
+    const [result] = await connection.query("SELECT * FROM category");
+    console.log(result)
+
+    if ((result as any[]).length === 0) return [];
+    return result as unknown as CategoryInterface[];
+  } catch (error) {
+    console.error(error);
+    return [];
   } finally {
     connection.release();
   }

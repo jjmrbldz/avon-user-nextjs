@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { Toaster } from "sonner";
 import getCartItems from "./cart/actions";
 import { cookies } from "next/headers";
+import { getCategories } from "./actions";
 
 export const metadata: Metadata = {
   title: "Avon Pateros Shop",
@@ -18,6 +19,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const cookieStore = await cookies();
+  const categories = await getCategories();
   let cartLength: number = 0;
   if (cookieStore.get('token')?.value) {
       const cartItems = await getCartItems();
@@ -26,7 +28,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className="">
-        <Header cartLength={cartLength} />
+        <Header cartLength={cartLength} categories={categories} />
         <main className="mx-auto mt-8 max-w-2xl px-4 pb-16 sm:px-6 sm:pb-24 lg:max-w-7xl lg:px-8">
           {children}
         </main>

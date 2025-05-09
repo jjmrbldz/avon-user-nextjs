@@ -52,3 +52,30 @@ export async function AddToCart(payload: CartPayload): Promise<ActionResult> {
     connection.release();
   }
 }
+
+export async function logViewProduct(id?: string) {
+  const user: Users = await ValidateToken(false);
+  if (!user) return {message: 'User not found!', success: false};
+  const connection = await db.getConnection();
+  try {
+    await connection.beginTransaction();
+    await connection.execute(
+      `
+        INSERT INTO
+        product_views_logs
+        (user_id, product_id)
+        VALUES
+        (?, ?)
+      `,
+      [user.id, id]
+    );
+    await connection.commit();
+    return {message: 'Product log success', success: true};
+  } catch (error) {
+    console.error(error)
+    await connection.rollback();
+    return {message: 'Failed to log product view', success: false}; 
+  } finally {
+    connection.release();
+  }
+}
