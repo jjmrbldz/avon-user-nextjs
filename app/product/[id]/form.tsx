@@ -34,7 +34,7 @@ export default function AddToCardForm({data, setSelectedPrice}: Props) {
     setFormdata((prev) => ({
       ...prev,
       [name]: value,
-      quantity: 0
+      // quantity: 0
     }))
     console.log(value)
     if (name == 'productItemID') {

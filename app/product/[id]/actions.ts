@@ -11,9 +11,10 @@ export async function AddToCart(payload: CartPayload): Promise<ActionResult> {
   if (!user) return {message: 'User not found!', success: false};
   const connection = await db.getConnection();
   try {
+    console.log('ADD TO CART PAYLOAD', payload)
     const { productItemID, quantity } = payload;
 
-    if (!productItemID || !quantity) return {message: 'Please choose a variant first!', success: false};
+    if (!productItemID || !quantity) return {message: 'Please choose a variant or set quantity first!', success: false};
 
     await connection.beginTransaction();
 

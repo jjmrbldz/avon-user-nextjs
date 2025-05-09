@@ -22,6 +22,7 @@ const ProductQuantityInput: React.FC<ProductQuantityInputProps> = ({
   useEffect(() => {
     if (remainingStock) {
       setQuantity(1);
+      handleChange(1);
     }
   }, [remainingStock])
 

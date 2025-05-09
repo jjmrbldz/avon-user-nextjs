@@ -13,7 +13,7 @@ export default async function Product({
   const data = await getProduct(query) as ProductInterface;
   const logView = await logViewProduct(query.id);
 
-  console.log(logView)
+  console.log(data)
   
   return (
     <ProductItemPage data={data} />

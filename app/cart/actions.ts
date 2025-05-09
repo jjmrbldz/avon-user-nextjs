@@ -66,15 +66,33 @@ export async function deleteCartItem(id: CartItem['cartItemID']) {
   const connection = await db.getConnection();
   try {
     
+    const [result] = await connection.execute(`
+      SELECT * FROM cart_item WHERE product_item_id = ?
+    `,
+    [id]);
+    const cartItemResult = Array.isArray(result) && result.length > 0 ? result[0] : null;
+
+    console.log('CART ITEM TO DELETE', cartItemResult)
+
+    if (!cartItemResult) return {message: 'Product not found!', success: false};
+
+    await connection.beginTransaction();
     await connection.execute(`
       DELETE FROM cart_item WHERE product_item_id = ?
     `,
     [id]);
 
+    await connection.execute(`
+      DELETE FROM cart WHERE id = ? AND user_id = ?
+    `,
+    [(cartItemResult as any).cart_id, user.id]);
+    
+    await connection.commit();
     return {message: 'Item deleted!', success: true}
 
   } catch (error) {
     console.error(error);
+    await connection.rollback();
     return {message: 'Someting went wrong!', success: false}
   } finally {
     connection.release();
