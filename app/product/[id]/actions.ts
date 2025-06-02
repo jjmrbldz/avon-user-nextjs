@@ -4,7 +4,7 @@ import { ValidateToken } from "@/app/actions";
 import { db } from "@/lib/db";
 import { Users } from "@/lib/types";
 import { ActionResult } from "@/lib/types/Action";
-import { CartPayload } from "@/lib/types/Cart";
+import { CartPayload, CartType } from "@/lib/types/Cart";
 
 export async function AddToCart(payload: CartPayload): Promise<ActionResult> {
   const user: Users = await ValidateToken();
@@ -15,32 +15,50 @@ export async function AddToCart(payload: CartPayload): Promise<ActionResult> {
     const { productItemID, quantity } = payload;
 
     if (!productItemID || !quantity) return {message: 'Please choose a variant or set quantity first!', success: false};
+    const [cartResult] = await connection.query('SELECT * FROM cart where user_id = ?', [user.id]);
 
-    await connection.beginTransaction();
+    let cartResultID: number | null = null;
 
-    const [cartInsertResult] = await connection.execute(
-      `
-        INSERT INTO
-        cart
-        (user_id)
-        VALUES
-        (?)
-      `,
-      [user.id]
-    );
+    if ((cartResult as CartType[]).length > 0) {
+      await connection.beginTransaction();
+      cartResultID = (cartResult as CartType[])[0].id;
 
-    const cartInertID: number = (cartInsertResult as any).insertId;
+      await connection.execute(
+        `
+          INSERT INTO
+          cart_item
+          (cart_id, product_item_id, qty)
+          VALUES
+          (?, ?, ?)
+        `,
+        [cartResultID, productItemID, quantity]
+      );
+    } else {
 
-    await connection.execute(
-      `
-        INSERT INTO
-        cart_item
-        (cart_id, product_item_id, qty)
-        VALUES
-        (?, ?, ?)
-      `,
-      [cartInertID, productItemID, quantity]
-    );
+      const [cartInsertResult] = await connection.execute(
+        `
+          INSERT INTO
+          cart
+          (user_id)
+          VALUES
+          (?)
+        `,
+        [user.id]
+      );
+  
+      const cartInertID: number = (cartInsertResult as any).insertId;
+
+      await connection.execute(
+        `
+          INSERT INTO
+          cart_item
+          (cart_id, product_item_id, qty)
+          VALUES
+          (?, ?, ?)
+        `,
+        [cartInertID, productItemID, quantity]
+      );
+    }
 
     await connection.commit();
     return {message: 'Added to cart!', success: true};

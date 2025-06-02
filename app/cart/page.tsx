@@ -80,7 +80,7 @@ export default async function Page() {
                     <p className="text-xs text-neutral-500 m-0">x ₱ {item.price}</p>
                   </div>
 									<DeleteLineButton 
-                    cartItem={item.productItemID as number}
+                    cartItem={item.cartItemID as number}
                     deleteCartItem={deleteCartItem}
                   />
 								</div>

@@ -62,8 +62,6 @@ export async function getProduct({id, catID}: {id?: string; catID?: string}) {
     `,
     productId || categoryID ? [productId || categoryID] : []);
 
-    connection.release();
-
     if ((result as ProductInterface[]).length === 0) return null;
 
     const formattedRows = (result as any[]).map((row: any) => ({
@@ -76,6 +74,8 @@ export async function getProduct({id, catID}: {id?: string; catID?: string}) {
   } catch (error) {
     console.error(error);
     return null;
+  } finally {
+    connection.release();
   }
 }
 

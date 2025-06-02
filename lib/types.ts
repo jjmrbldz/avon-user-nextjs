@@ -59,6 +59,8 @@ export interface UserPaymentMethod {
   isDefault: boolean;
   value: string;
   accountNumber: string;
+  paymentTypeStatusID: number;
+  paymentTypeStatusValue: string;
 }
 
 export type PaymentMethodFormData =  Pick<

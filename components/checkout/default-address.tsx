@@ -13,7 +13,9 @@ export default function DefaultAddress({address}: {address?: UserAddress[]}) {
         <h2 className="text-xl font-semibold ">Delivery Address</h2>
         <button className="text-blue-600 hover:underline" onClick={() => router.push('/account/address')} >Change</button>
       </div>
-      <p className="text-gray-700">{defaultAddress?.unitNumber} {defaultAddress?.street}, {defaultAddress?.adressLine1} {defaultAddress?.adressLine2}, {defaultAddress?.city}, {defaultAddress?.region}, {defaultAddress?.postalCode}, {defaultAddress?.countryName}</p>
+      {defaultAddress && (
+        <p className="text-gray-700">{defaultAddress?.unitNumber} {defaultAddress?.street}, {defaultAddress?.adressLine1} {defaultAddress?.adressLine2}, {defaultAddress?.city}, {defaultAddress?.region}, {defaultAddress?.postalCode}, {defaultAddress?.countryName}</p>
+      )}
     </div>
   )
 }

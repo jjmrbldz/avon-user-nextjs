@@ -48,7 +48,6 @@ export async function GET(req: NextRequest) {
     productId ? [productId] : []);
 
     if ((result as any[]).length === 0) return NextResponse.json({message: 'No result found'}, {status: 404});
-    connection.release();
     const formattedRows = (result as any[]).map((row: any) => ({
       ...row,
       image: row.image ? JSON.parse(row.image) : [],
@@ -57,5 +56,7 @@ export async function GET(req: NextRequest) {
   } catch (error) {
       console.error(error);
       return NextResponse.json({message: 'Something went wrong'}, {status: 500});
+  } finally {
+    connection.release();
   }
 }

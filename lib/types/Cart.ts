@@ -13,3 +13,8 @@ export interface CartItem extends ProductInterface, Omit<ProductItemData, "image
   totalPrice: number;
   grandTotal: number;
 }
+
+export interface CartType {
+  id: number;
+  user_id: number;
+}

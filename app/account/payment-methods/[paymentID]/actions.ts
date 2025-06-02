@@ -22,9 +22,12 @@ export async function getPaymentMethod(id?: string): Promise<UserPaymentMethod |
         pm.is_default AS isDefault,
         pm.payment_type_id AS paymentTypeID,
         pm.account_number AS accountNumber,
-        pt.value
+        pt.value,
+        pt.status_id AS paymentTypeStatusID,
+        pts.value AS paymentTypeStatusValue
       FROM payment_method pm
       LEFT JOIN payment_type pt ON pt.id = pm.payment_type_id 
+      LEFT JOIN payment_type_status pts ON pt.status_id = pts.id 
       ${
         id ? 
         'WHERE pm.id = ? AND pm.user_id = ?' :
