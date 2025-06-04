@@ -7,21 +7,22 @@ import { ProductHeading } from "../product-heading";
 import { ProductDetails } from "../product-details";
 import { Reviews } from "../reviews";
 import { RelatedProducts } from "../related-products";
-import { ProductInterface } from "@/lib/types/Product";
+import { ProductInterface, ReviewsData } from "@/lib/types/Product";
 import { useState } from "react";
 
 interface Props {
   data: ProductInterface;
+  reviews: ReviewsData[] | null;
 }
 
-export default function ProductItemPage({data}: Props) {
+export default function ProductItemPage({data, reviews}: Props) {
   const [selectedPrice, setSelectedPrice] = useState<number>(0)
   return (
     <div className="bg-white">
       <div className="lg:grid lg:auto-rows-min lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-5 lg:col-start-8">
           <ProductHeading name={data.name} price={data.productItems[0].price} selectedPrice={selectedPrice} createdByFName={data.createdByFName} />
-          <ProductDetailReviews />
+          <ProductDetailReviews reviews={reviews} />
         </div>
 
         <ImageGallery image={data.image} description={data.description} />
@@ -35,7 +36,7 @@ export default function ProductItemPage({data}: Props) {
         </div>
       </div>
 
-      <Reviews />
+      <Reviews reviews={reviews} />
       <RelatedProducts />
     </div>
   )

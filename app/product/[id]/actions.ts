@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { Users } from "@/lib/types";
 import { ActionResult } from "@/lib/types/Action";
 import { CartPayload, CartType } from "@/lib/types/Cart";
+import { ReviewsData } from "@/lib/types/Product";
 
 export async function AddToCart(payload: CartPayload): Promise<ActionResult> {
   const user: Users = await ValidateToken();
@@ -94,6 +95,40 @@ export async function logViewProduct(id?: string) {
     console.error(error)
     await connection.rollback();
     return {message: 'Failed to log product view', success: false}; 
+  } finally {
+    connection.release();
+  }
+}
+
+export async function getProductReviews(productID: string): Promise<ReviewsData[] | null> {
+
+  const connection = await db.getConnection();
+  try {
+    const [result] = await connection.execute(
+      `
+        SELECT
+          ur.id AS reviewID,
+          ur.ordered_product_id AS productItemID,
+          ur.rating_value AS rating,
+          ur.user_id AS reviewByID,
+          uc.first_name AS firstName,
+          uc.last_name AS lastName,
+          ur.comment,
+          AVG(ur.rating_value) OVER () AS averageRating
+        FROM user_reviews ur
+        LEFT JOIN users u ON u.id = ur.user_id
+        LEFT JOIN user_contact uc ON uc.user_id = u.id
+        LEFT JOIN product_item pi ON pi.id = ur.ordered_product_id
+        WHERE pi.product_id = ?
+      `,
+      [productID]
+    );
+    if ((result as ReviewsData[]).length === 0) return null;
+
+    return result as ReviewsData[];
+  } catch (error) {
+    console.error(error)
+    return null; 
   } finally {
     connection.release();
   }

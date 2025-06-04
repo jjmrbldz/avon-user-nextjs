@@ -12,7 +12,7 @@ export default async function Home({
 }) {
   const query = await searchParams;
   const data = await getProduct(query) as unknown as ProductInterface[];
-
+  console.log('PRODUCTS', data);
   return (
     <div className="bg-white">
 

@@ -1,3 +1,4 @@
+import { Users } from "../types";
 import { CategoryInterface } from "./Category";
 import { VariantInterface, VariantOptionInterface } from "./Variants";
 
@@ -32,4 +33,13 @@ export interface ProductItemInterface {
   inStockQty: number;
   image?: string;
   price: number;
+}
+
+export interface ReviewsData extends Pick<Users, "firstName" | "lastName"> {
+  reviewID: number;
+  reviewByID: Users['id'];
+  productItemID: number;
+  averageRating: string;
+  rating: number;
+  comment: string;
 }

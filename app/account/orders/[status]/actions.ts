@@ -3,6 +3,10 @@
 import { db } from "@/lib/db";
 import { ValidateToken } from "@/app/actions";
 import { Order, OrderCount } from "@/lib/types/ShopOrder";
+import { ReviewFormProps } from "@/components/account/order-list";
+import { ActionResult } from "@/lib/types/Action";
+import { revalidatePath } from "next/cache";
+import { Users } from "@/lib/types";
 
 export async function getOrders({status}: any): Promise<Order[] | null> {
   const user =  await ValidateToken();
@@ -41,8 +45,6 @@ export async function getOrders({status}: any): Promise<Order[] | null> {
         so.order_total AS orderTotal,
         so.placed_at AS placedAt,
         so.updated_at AS updatedAt,
-        MAX(uc.first_name) AS createdByFName,
-        MAX(uc.last_name) AS createdByLName,
         COALESCE(
           IF(COUNT(ol.product_item_id) = 0, JSON_ARRAY(), 
             JSON_ARRAYAGG(
@@ -143,6 +145,29 @@ export async function getOrderCounts(): Promise<OrderCount | null> {
   } catch (error) {
     console.error(error)
     return null;
+  } finally {
+    connection.release();
+  }
+}
+
+export default async function submitReview(payload: ReviewFormProps): Promise<ActionResult> {
+  const user: Users = await ValidateToken();
+  if (!user) return {message: 'User not found!', success: false};
+
+  const connection = await db.getConnection();
+  try {
+    const {productItemID, rateValue, comment} = payload;
+
+    const [result] = await connection.query('INSERT INTO user_reviews (user_id, ordered_product_id, rating_value, comment) VALUES (?, ?, ?, ?)',
+      [user.id, productItemID, rateValue, comment]
+    );
+
+    await connection.commit();
+    // revalidatePath("/account/orders/");
+    return {message: 'Review submitted!', success: true}; 
+  } catch (error) {
+    await connection.rollback();
+    return {message: 'Failed', success: false}; 
   } finally {
     connection.release();
   }

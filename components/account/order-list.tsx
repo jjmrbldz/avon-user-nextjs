@@ -1,14 +1,61 @@
+'use client'
+
 import { Order } from "@/lib/types/ShopOrder";
 import NumberFormatter from "../number-formatter";
+import Button from "../button";
+import StarRating from "../star-rating";
+import { useEffect, useState } from "react";
+import submitReview from "@/app/account/orders/[status]/actions";
+import { toast } from "sonner";
+
+export interface ReviewFormProps {
+  productItemID: null | number;
+  rateValue: number | null;
+  comment: string;
+}
 
 
 export default function OrderList({orders}:{orders: Order[] | null}) {
-  if (!orders) return '';
+  const [formData, setFormData] = useState<ReviewFormProps>({
+    productItemID: null,
+    rateValue: null,
+    comment: ""
+  });
+  const [loading, setLoading] = useState(false);
+  const [rateIndex, setRateIndex] = useState(-1);
 
-  return orders.map((item) => (
+  const handleChange = (rating: number) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      rateValue: rating,
+    }));
+  }
+
+  const handleSubmit = async () => {
+    setLoading(true)
+    console.log(formData);
+    try {
+      const res = await submitReview(formData);
+      toast[res.success ? 'success' : 'error'](res.message);
+      if (res.success) {
+        setFormData({
+          productItemID: null,
+          rateValue: null,
+          comment: ""
+        });
+        setRateIndex(-1);
+      }
+    } catch {} finally {
+      setLoading(false);
+    }
+  }
+
+  if (!orders) return ''; 
+
+  return orders.map((item, orderIndex) => (
     <div key={item.id} className="p-4 border-b mb-4 bg-slate-50">
       <div className="flex justify-items-center justify-between mb-2 border-b py-1">
-        <div className="">{item.createdByFName || 'Avon'}</div>
+        <div className="">Order ID: {item.id}</div>
         <div className="">
           <span className="text-slate-500"> {item.shippingInfo.method} </span> | 
           <span className="text-teal-500"> {item.paymentInfo.method} </span> | 
@@ -24,19 +71,61 @@ export default function OrderList({orders}:{orders: Order[] | null}) {
                 <div className="">
                   <div className="font-bold text-sm">{product.name}</div>
                   <div className="">x{product.quantity}</div>
+                  <div className="text-sm text-slate-500">by: {product.createdByFName || 'Avon'}</div>
                 </div>
               </div>
-              <div className="font-bold text-lg"><NumberFormatter value={product.price} prefix="₱ " /></div>
+              <div className="font-bold text-lg">
+                <NumberFormatter value={product.price} prefix="₱ " />
+                {item.shippingInfo.statusID == 4 && (
+                  <div className="mt-1">
+                    <Button 
+                      label="Rate" 
+                      className="!bg-neutral-900 !rounded-sm !text-sm !py-1 !px-2 max-w-[80px] ml-auto" 
+                      onClick={() => {
+                        setRateIndex(orderIndex);
+                        setFormData((prevData) => ({...prevData, productItemID: product.productItemID || null}))
+                      }} 
+                    />
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         ))}
       </div>
-      <div className="flex items-center gap-2 justify-end my-4">
-        <div className="">
-          Order Total:
+      <div className="flex items-center gap-2 justify-between my-4">
+        <div className="flex items-center gap-2 ml-auto">
+          <div className="">
+            Order Total:
+          </div>
+          <NumberFormatter className="text-2xl text-violet-700 font-bold" value={item.orderTotal} prefix="₱ " />
         </div>
-        <NumberFormatter className="text-2xl text-violet-700 font-bold" value={item.orderTotal} prefix="₱ " />
       </div>
+      {orderIndex == rateIndex && (
+        <div className="">
+          <div className="">
+            <StarRating className="mb-4" onChange={(rating: number) => handleChange(rating)} />
+          </div>
+          <div className="">
+            <textarea
+              className="w-full"
+              rows={4}
+              placeholder="Say something about your order"
+              value={formData.comment}
+              onChange={(e) => {
+                const value = e.currentTarget.value; // safely store value first
+                setFormData((prevData) => ({
+                  ...prevData,
+                  comment: value,
+                }));
+              }}
+            />
+          </div>
+          <div className="flex flex-end">
+            <Button label="Rate" className="!bg-neutral-900 !rounded-sm" loading={loading} onClick={handleSubmit} />
+          </div>
+        </div>
+      )}
     </div>
   ))
 }
