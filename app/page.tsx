@@ -1,9 +1,8 @@
-import { RelatedProducts } from "@/components/related-products";
 import { ProductCard } from "@/components/product-card";
-import getProducts from "@/lib/swr/products";
 import { ProductInterface } from "@/lib/types/Product";
 import { getProduct } from "./actions";
 import Link from "next/link";
+import RecommendedProducts from "@/components/recommended-products";
 
 export default async function Home({
   searchParams,
@@ -26,7 +25,7 @@ export default async function Home({
             </li>
           ))}
         </ul>
-        <RelatedProducts />
+        <RecommendedProducts />
       </main>
 
     </div>

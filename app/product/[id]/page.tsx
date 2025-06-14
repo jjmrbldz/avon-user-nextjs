@@ -2,6 +2,7 @@ import { ProductInterface } from "@/lib/types/Product";
 import { getProduct } from "../../actions";
 import ProductItemPage from "@/components/product/product-item-page";
 import { getProductReviews, logViewProduct } from "./actions";
+import RecommendedProducts from "@/components/recommended-products";
 
 export default async function Product({
   params,
@@ -15,6 +16,9 @@ export default async function Product({
   const reviews = await getProductReviews(query.id);
   
   return (
-    <ProductItemPage data={data} reviews={reviews} />
+    <>
+      <ProductItemPage data={data} reviews={reviews} />
+      <RecommendedProducts />
+    </>
   );
 }

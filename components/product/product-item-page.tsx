@@ -9,6 +9,7 @@ import { Reviews } from "../reviews";
 import { RelatedProducts } from "../related-products";
 import { ProductInterface, ReviewsData } from "@/lib/types/Product";
 import { useState } from "react";
+import RecommendedProducts from "../recommended-products";
 
 interface Props {
   data: ProductInterface;

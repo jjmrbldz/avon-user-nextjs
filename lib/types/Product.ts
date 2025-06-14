@@ -22,6 +22,7 @@ export interface ProductInterface {
   image: string[];
   createdByFName: string;
   productItems: ProductItemData[];
+  price: number;
 }
 
 export interface ProductItemInterface {
