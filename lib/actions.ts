@@ -9,7 +9,7 @@ import { ProductInterface } from "./types/Product";
 
 export async function LogoutAction() {
   const cookieStore = await cookies();
-  cookieStore.delete('token'); 
+  cookieStore.delete('userToken'); 
   redirect("/login"); 
 }
 

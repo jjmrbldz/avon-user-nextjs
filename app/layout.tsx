@@ -21,7 +21,7 @@ export default async function RootLayout({
   const cookieStore = await cookies();
   const categories = await getCategories();
   let cartLength: number = 0;
-  if (cookieStore.get('token')?.value) {
+  if (cookieStore.get('userToken')?.value) {
       const cartItems = await getCartItems();
      cartLength = cartItems ? cartItems?.length : 0;
   }

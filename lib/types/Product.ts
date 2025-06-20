@@ -5,6 +5,7 @@ import { VariantInterface, VariantOptionInterface } from "./Variants";
 export interface ProductItemData extends ProductItemInterface {
   variationOptionID: VariantOptionInterface['id'];
   variationOptionValue: VariantOptionInterface['value'];
+  variationOptionHexCode: VariantOptionInterface['hexCode'];
   productItemID: ProductItemInterface['id'];
   variantName: VariantInterface['name'];
   productID: ProductInterface['id'];

@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     return NextResponse.json(decoded, {status: 200});
     
   } catch (error) {
-    ((await cookies()).delete('token'))
+    ((await cookies()).delete('userToken'))
     console.log(c.bgRed.bold("[ERROR]:"), c.red.bold("❌ Token Verification Failed!"), c.dim.italic("It's either expired or invalid"));
     return NextResponse.json(null, { status: 401 });
   }

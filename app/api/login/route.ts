@@ -41,7 +41,7 @@ export async function POST(req: Request) {
     // });
 
     await connection.commit();
-    // cookieStore.set('token', token);
+    // cookieStore.set('userToken', token);
 
     return NextResponse.json({ message: "Login successful", token }, {status: 200});
 

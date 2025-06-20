@@ -43,7 +43,8 @@ export async function getProduct({id, catID}: {id?: string; catID?: string}) {
                 'inStockQty', pi.in_stock_qty,
                 'variantName', v.name,
                 'variationOptionID', pc.variation_option_id,
-                'variationOptionValue', vo.value
+                'variationOptionValue', vo.value,
+                'variationOptionHexCode', vo.hex_code
               )
             )
           ), JSON_ARRAY()
@@ -81,7 +82,7 @@ export async function getProduct({id, catID}: {id?: string; catID?: string}) {
 
 export async function ValidateToken(shouldRedirect = true) {
   const cookieStore = await cookies();
-  const token = cookieStore.get("token")?.value;
+  const token = cookieStore.get("userToken")?.value;
 
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/validateToken`, {
@@ -113,7 +114,7 @@ export async function signJWT(payload: object) {
     expiresIn: "1d",
   });
   cookieStore.set({
-    name: 'token',
+    name: 'userToken',
     value: token,
     httpOnly: true,
     path: '/'

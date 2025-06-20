@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
 
 export default async function RecommendedProducts() {
   const cookieStore = await cookies();
-  const token = cookieStore.get("token")?.value;
+  const token = cookieStore.get("userToken")?.value;
   if (!token) return;
   const recommendedProducts = await GetRecommendedProducts();
 

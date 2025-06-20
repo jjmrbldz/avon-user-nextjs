@@ -5,7 +5,7 @@ import c from 'ansi-colors'
 export async function middleware(req: NextRequest) {
   const protectedRoutes = ["/account", "/cart"];
   const cookieStore = await cookies();
-  const token = cookieStore.get("token")?.value;
+  const token = cookieStore.get("userToken")?.value;
   
   if (token) {
     try {
@@ -21,11 +21,11 @@ export async function middleware(req: NextRequest) {
           return NextResponse.next();
         }
       } else {
-        cookieStore.delete('token');
+        cookieStore.delete('userToken');
         return NextResponse.redirect(new URL("/login", req.url));
       }
     } catch (error) {
-      cookieStore.delete('token');
+      cookieStore.delete('userToken');
       console.error(error);
       return NextResponse.redirect(new URL("/login", req.url)); 
     }

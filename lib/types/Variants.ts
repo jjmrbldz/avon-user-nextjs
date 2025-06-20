@@ -9,4 +9,5 @@ export interface VariantInterface {
 export interface VariantOptionInterface {
   id: VariantInterface['id'];
   value: string;
+  hexCode?: string;
 }
