@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 
 import "./globals.css";
+import '@mantine/core/styles.css';
+import { createTheme, MantineProvider } from '@mantine/core';
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Toaster } from "sonner";
 import getCartItems from "./cart/actions";
 import { cookies } from "next/headers";
 import { getCategories } from "./actions";
+import AIProductSearchModal from "@/components/modal/ai-productsearch-modal";
 
 export const metadata: Metadata = {
   title: "Avon Pateros Shop",
@@ -28,12 +31,15 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className="">
-        <Header cartLength={cartLength} categories={categories} />
-        <main className="mx-auto mt-8 max-w-2xl px-4 pb-16 sm:px-6 sm:pb-24 lg:max-w-7xl lg:px-8">
-          {children}
-        </main>
-        <Footer />
-        <Toaster position="top-right" richColors closeButton />
+        <MantineProvider>
+          <Header cartLength={cartLength} categories={categories} />
+          <main className="mx-auto mt-8 max-w-2xl px-4 pb-16 sm:px-6 sm:pb-24 lg:max-w-7xl lg:px-8">
+            {children}
+          </main>
+          <Footer />
+          <Toaster position="top-right" richColors closeButton />
+          <AIProductSearchModal />
+        </MantineProvider>
       </body>
     </html>
   );

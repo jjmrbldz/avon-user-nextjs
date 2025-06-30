@@ -16,6 +16,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CategoryInterface } from '@/lib/types/Category';
 import { useRouter } from 'next/navigation';
+import useAiSearchStore from '@/store/useAiSearchStore';
 
 export function Header({
   cartLength,
@@ -25,6 +26,7 @@ export function Header({
   categories: CategoryInterface[];
 }) {
   const router = useRouter();
+  const { open } = useAiSearchStore();
   return (
     <header className="relative bg-white">
       <nav aria-label="Top" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -51,7 +53,7 @@ export function Header({
             {/* Flyout menus */}
             <Popover.Group className="hidden lg:block lg:flex-1 lg:self-stretch">
               <div className="flex h-full space-x-8">
-                {categories.slice(0, 4).map((category) => (
+                {categories.slice(0, 3).map((category) => (
                   <Popover key={category.name} className="flex">
                     {({ open }) => (
                       <>
@@ -104,6 +106,10 @@ export function Header({
               <a
                 href="#"
                 className="ml-6 hidden p-2 text-gray-400 hover:text-gray-500 lg:block"
+                onClick={(e) => {
+                  e.preventDefault();
+                  open();
+                }}
               >
                 <span className="sr-only">Search</span>
                 <MagnifyingGlassIcon className="h-6 w-6" aria-hidden="true" />

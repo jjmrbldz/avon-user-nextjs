@@ -16,7 +16,8 @@ export default async function Home({
     <div className="bg-white">
 
       <main className="mx-auto mt-8 max-w-2xl px-4 pb-16 sm:px-6 sm:pb-24 lg:max-w-7xl lg:px-8">
-        <ul className="grid grid-cols-3 small:grid-cols-3 gap-x-6 gap-y-24 small:gap-y-36">
+        <RecommendedProducts />
+        <ul className="grid grid-cols-3 small:grid-cols-3 gap-x-6 gap-y-24 small:gap-y-36 mt-8">
           {data && data.map((item, index) => (
             <li key={index}>
               <Link href={`/product/${item.id}`} className="group">
@@ -25,7 +26,6 @@ export default async function Home({
             </li>
           ))}
         </ul>
-        <RecommendedProducts />
       </main>
 
     </div>

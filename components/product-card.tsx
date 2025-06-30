@@ -23,7 +23,7 @@ export function ProductCard({item}: {item: ProductInterface}) {
       <div className="flex txt-compact-medium mt-4 justify-between">
         <p className="font-normal font-sans text-md text-neutral-700/70 overflow-hidden text-ellipsis max-w-[280px] whitespace-nowrap">{item.name}</p>
         <div className="flex items-center gap-x-2">
-          <p className="font-bold font-sans text-md text-ui-fg-muted">₱ {item?.productItems ? item?.productItems[0]?.price ?? '-' : '-'}</p>
+          <p className="font-bold font-sans text-md text-ui-fg-muted">₱ {item?.productItems ? item?.productItems[0]?.price ?? '-' : (item?.price || '-')}</p>
         </div>
       </div>
     </div>
