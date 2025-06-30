@@ -28,7 +28,7 @@ export default function AIProductSearchModal() {
           <input 
             type="text" 
             className="w-full rounded-full py-3 pl-4 pr-10 border border-gray-300 focus:outline-none focus:ring-1 focus:ring-gray-400 focus:border-gray-400"
-            placeholder="Search anything (e.g. 'red lipstick under 300', 'fresh perfume less than 500', '36A bra')"
+            placeholder="Search anything (e.g. 'lipstick in red shade under 300', 'fresh perfume less than 500', '36A bra')"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={(e) => {
