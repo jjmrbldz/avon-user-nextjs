@@ -91,6 +91,7 @@ export async function getOrders({status}: any): Promise<Order[] | null> {
       LEFT JOIN variation v ON v.id = vo.variation_id
       WHERE so.user_id = ? AND so.order_status_id = ?
       GROUP BY so.id
+      ORDER BY so.placed_at DESC
     `, [user.id, status]);
 
     if ((result as any[]).length === 0) return null;

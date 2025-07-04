@@ -7,6 +7,7 @@ import StarRating from "../star-rating";
 import { useEffect, useState } from "react";
 import submitReview from "@/app/account/orders/[status]/actions";
 import { toast } from "sonner";
+import FormattedDate from "./date-text";
 
 export interface ReviewFormProps {
   productItemID: null | number;
@@ -57,7 +58,7 @@ export default function OrderList({orders}:{orders: Order[] | null}) {
 
   if (!orders) return ''; 
 
-  return orders.map((item, orderIndex) => (
+  return orders?.map((item, orderIndex) => (
     <div key={item.id} className="p-4 border-b mb-4 bg-slate-50">
       <div className="flex justify-items-center justify-between mb-2 border-b py-1">
         <div className="">Order ID: {item.id}</div>
@@ -99,6 +100,7 @@ export default function OrderList({orders}:{orders: Order[] | null}) {
         ))}
       </div>
       <div className="flex items-center gap-2 justify-between my-4">
+        <div className="text-sm text-neutral-500">Placed at: <FormattedDate dateString={item.placedAt} /></div>
         <div className="flex items-center gap-2 ml-auto">
           <div className="">
             Order Total:

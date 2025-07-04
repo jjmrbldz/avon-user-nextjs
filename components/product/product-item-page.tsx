@@ -6,7 +6,7 @@ import { ProductDetailReviews } from "../product-detail-reviews";
 import { ProductHeading } from "../product-heading";
 import { ProductDetails } from "../product-details";
 import { Reviews } from "../reviews";
-import { RelatedProducts } from "../related-products";
+import RelatedProducts from "../related-products";
 import { ProductInterface, ReviewsData } from "@/lib/types/Product";
 import { useState } from "react";
 import RecommendedProducts from "../recommended-products";
@@ -38,7 +38,6 @@ export default function ProductItemPage({data, reviews}: Props) {
       </div>
 
       <Reviews reviews={reviews} />
-      <RelatedProducts />
     </div>
   )
 }

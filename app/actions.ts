@@ -26,6 +26,7 @@ export async function getProduct({id, catID}: {id?: string; catID?: string}) {
         p.created_by AS createdByID,
         MAX(uc.first_name) AS createdByFName,
         MAX(uc.last_name) AS createdByLName,
+        MAX(pi.price) AS price,
         COALESCE(
           IF(COUNT(pi.id) = 0, JSON_ARRAY(), 
             JSON_ARRAYAGG(

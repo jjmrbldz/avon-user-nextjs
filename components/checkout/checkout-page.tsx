@@ -58,7 +58,7 @@ export default function CheckoutPage({address, orders, total, shippingFee, payme
     try {
       const result = await PlaceOrder(formData);
       toast[result.success ? 'success' : 'error'](result.message);
-      if (result.success) router.push('/account');
+      if (result.success) router.push('/account/orders/1');
     } catch (error) {
       console.error(error)
     } finally {

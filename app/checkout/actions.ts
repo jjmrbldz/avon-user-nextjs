@@ -71,3 +71,23 @@ export async function PlaceOrder(data: ShopOrderType): Promise<ActionResult> {
     connection.release();
   }
 }
+
+export default async function getShippingFee() {
+  const user: Users = await ValidateToken();
+  if (!user) return 0;
+
+  const connection = await db.getConnection();
+
+  try {
+    const [result] = await connection.execute('SELECT * FROM shipping_method');
+    console.log(result)
+
+    if ((result as any[]).length === 0) return 0;
+    return parseInt((result as any[])[0].price || '0');
+  } catch (error) {
+    console.error(error);
+    return 0
+  } finally {
+    connection.release();
+  }
+}
