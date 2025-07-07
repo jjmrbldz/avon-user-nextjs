@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import submitReview from "@/app/account/orders/[status]/actions";
 import { toast } from "sonner";
 import FormattedDate from "./date-text";
+import { useRouter } from "next/navigation";
 
 export interface ReviewFormProps {
   productItemID: null | number;
@@ -24,6 +25,7 @@ export default function OrderList({orders}:{orders: Order[] | null}) {
   });
   const [loading, setLoading] = useState(false);
   const [rateIndex, setRateIndex] = useState(-1);
+  const router = useRouter();
 
   const handleChange = (rating: number) => {
     setFormData((prevData) => ({
@@ -75,7 +77,7 @@ export default function OrderList({orders}:{orders: Order[] | null}) {
               <div className="flex gap-2">
                 <img className="h-[80px]" src={`${process.env.NEXT_PUBLIC_UPLOAD_URL}${product.image ? JSON.parse(product?.image)[0] : ''}`} />
                 <div className="">
-                  <div className="font-bold text-sm">{product.name}</div>
+                  <div className="font-bold text-sm cursor-pointer" onClick={() => router.push(`/product/${product.productID}`)}>{product.name}</div>
                   <div className="">x{product.quantity}</div>
                   <div className="text-sm text-slate-500">by: {product.createdByFName || 'Avon'}</div>
                 </div>

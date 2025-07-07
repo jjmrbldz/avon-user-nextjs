@@ -33,6 +33,11 @@ export default function OrderNav({
       >
         Delivered {ordersCount && ordersCount.delivered > 0 && `(${ordersCount.delivered})`}
       </Link>
+      <Link href="/account/orders/5" 
+        className={`${status === '5' ? 'font-bold border-black' : 'border-transparent'} p-2 border-b-2 border-solid`}
+      >
+        Cancelled {ordersCount && ordersCount.cancelled > 0 && `(${ordersCount.cancelled})`}
+      </Link>
     </nav>
   )
 }
