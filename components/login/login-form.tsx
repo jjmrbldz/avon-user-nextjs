@@ -2,6 +2,7 @@
 
 import Button from "@/components/button";
 import Input from "@/components/input";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -73,7 +74,10 @@ export default function LoginForm() {
         </div>
         <Button type="submit" label="Sign in" loading={loading} />
       </form>
-      <p className="text-center text-sm p-4">Not a member? <a href="/register" className="text-blue-500">Join us</a>.</p>
+      <div className="flex justify-between items-center">
+        <p className="text-left text-sm py-4">Not a member? <Link href="/register" className="text-blue-500">Join us</Link>.</p>
+        <Link href="/forgot-password" className="text-blue-500 text-right text-sm py-4">Forgot Password?</Link>
+      </div>
     </div>
   )
 }

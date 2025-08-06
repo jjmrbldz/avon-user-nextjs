@@ -7,7 +7,8 @@ import jwt from "jsonwebtoken";
 import { redirect } from "next/navigation";
 import { SelectProps } from "@/components/select";
 import { CategoryInterface } from "@/lib/types/Category";
-
+import { randomInt } from "crypto";
+import { transporter } from "@/lib/transporter";
 
 export async function getProduct({id, catID}: {id?: string; catID?: string}) {
   const connection = await db.getConnection();
@@ -145,7 +146,7 @@ export async function getCategories(): Promise<CategoryInterface[]> {
   try {
 
     const [result] = await connection.query("SELECT * FROM category");
-    console.log(result)
+    // console.log(result)
 
     if ((result as any[]).length === 0) return [];
     return result as unknown as CategoryInterface[];
@@ -154,5 +155,24 @@ export async function getCategories(): Promise<CategoryInterface[]> {
     return [];
   } finally {
     connection.release();
+  }
+}
+
+export async function generateCode() {
+  const code = String(randomInt(100000, 999999));
+  return code;
+}
+
+export async function sendMail(recipient: string, subject: string, html: string) {
+  try {
+    const send = await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to: recipient,
+      subject: subject,
+      html: html,
+    });
+    console.log('SEND MAIL', send);
+  } catch (error) {
+    console.error(error);
   }
 }
