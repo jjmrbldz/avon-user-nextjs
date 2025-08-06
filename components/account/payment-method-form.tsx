@@ -17,7 +17,7 @@ export default function PaymentMethodForm({
   paymentOptions: SelectProps['options'];
 }) {
 
-  console.log('payment method', data)
+  // console.log('payment method', data)
   
   const router = useRouter();
   const [formData, setFormData] = useState<PaymentMethodFormData>(
@@ -33,7 +33,7 @@ export default function PaymentMethodForm({
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    console.log(e)
+    // console.log(e)
     setFormData((prev) => ({
       ...prev,
       [name]: value,
@@ -43,7 +43,7 @@ export default function PaymentMethodForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true)
-    console.log('PAYLOAD', {...formData, paymentMethodID: data?.paymentMethodID})
+    // console.log('PAYLOAD', {...formData, paymentMethodID: data?.paymentMethodID})
     const res = await updatePaymentMethod({...formData, paymentMethodID: data?.paymentMethodID});
     toast[res.success ? 'success' : 'error'](res.message);
     if (res.success) router.push('/account/payment-methods');

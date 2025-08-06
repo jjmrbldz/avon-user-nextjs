@@ -36,7 +36,7 @@ export default function AddToCardForm({data, setSelectedPrice}: Props) {
       [name]: value,
       // quantity: 0
     }))
-    console.log(value)
+    // console.log(value)
     if (name == 'productItemID') {
       setInStockQty(data.productItems.find(item => item.productItemID == value)?.inStockQty || 0)
     }
@@ -55,7 +55,7 @@ export default function AddToCardForm({data, setSelectedPrice}: Props) {
         });
         router.push('/')
       }
-      console.log(res)
+      // console.log(res)
     } catch (error) {
       console.error(error);
     }

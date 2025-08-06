@@ -17,7 +17,7 @@ export default function PaymentMethods({
 
   const handleChange = (paymentMethodID: number) => {
     setSelectedPayment(paymentMethodID);
-    console.log("Selected Payment Method ID:", paymentMethodID);
+    // console.log("Selected Payment Method ID:", paymentMethodID);
   };
 
   return (

@@ -10,7 +10,7 @@ export default function OrderNav({
   status: string;
   ordersCount: OrderCount | null;
 }) {
-  console.log(ordersCount)
+  // console.log(ordersCount)
   return (
     <nav className='flex gap-4 mb-4'>
       <Link href="/account/orders/1" 

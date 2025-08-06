@@ -39,7 +39,7 @@ export default function Register() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(formData);
+    // console.log(formData);
 
     if (!pwMatch) return;
 
@@ -51,7 +51,7 @@ export default function Register() {
 
       const data = await res.json()
 
-      console.log(res)
+      // console.log(res)
       if (res.status === 200) {
         router.push('/login');
       } else {

@@ -30,7 +30,7 @@ export default function LoginForm() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(formData);
+    // console.log(formData);
     if (loading) return;
 
     setLoading(true);
@@ -42,7 +42,7 @@ export default function LoginForm() {
         body: JSON.stringify(formData)
       });
 
-      console.log(res);
+      // console.log(res);
 
       const data = await res.json()
 

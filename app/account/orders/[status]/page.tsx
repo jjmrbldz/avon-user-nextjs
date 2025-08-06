@@ -13,7 +13,7 @@ export default async function OrderPage({
   const { status } = await params;
   const ordersCount = await getOrderCounts();
   const orders = await getOrders({status});
-  console.log('ORDERS', orders)
+  // console.log('ORDERS', orders)
   return (
     <>
       <OrderNav status={status} ordersCount={ordersCount} />

@@ -13,7 +13,7 @@ export const metadata = {
 
 export default async function Page() {
   const checkout = await getCartItems()
-  console.log(checkout)
+  // console.log(checkout)
 	// const checkoutId = Checkout.getIdFromCookies(params.channel);
 
 	// const checkout = await Checkout.find(checkoutId);

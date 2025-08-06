@@ -17,7 +17,7 @@ export default function AddressForm({
   data: UserAddress | null, 
   countryOptions: SelectProps['options'];
 }) {
-  console.log('address', data)
+  // console.log('address', data)
   const router = useRouter();
   const [formData, setFormData] = useState<AddressFormData>(
     data ?? {
@@ -37,7 +37,7 @@ export default function AddressForm({
   const [loading, setLoading] = useState(false);
 
   const handleCheckBoxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    console.log(e.target.checked);
+    // console.log(e.target.checked);
     setFormData((prev) => ({
       ...prev,
       isDefault: e.target.checked
@@ -46,7 +46,7 @@ export default function AddressForm({
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    console.log(e)
+    // console.log(e)
     setFormData((prev) => ({
       ...prev,
       [name]: value,

@@ -15,7 +15,7 @@ export default async function Product({
   const data = await getProduct(query) as ProductInterface;
   const logView = await logViewProduct(query.id);
   const reviews = await getProductReviews(query.id);
-  console.log('PRODUCT DATA', data)
+  // console.log('PRODUCT DATA', data)
   return (
     <>
       <ProductItemPage data={data} reviews={reviews} />

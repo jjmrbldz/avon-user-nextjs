@@ -34,14 +34,14 @@ export default function ResetPasswordForm({userID, token} : {userID: number, tok
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(formData);
+    // console.log(formData);
     if (loading) return;
 
     setLoading(true);
     try {
 
       const res = await resetPassword({token, ...formData});
-      console.log('password reset res', res)
+      // console.log('password reset res', res)
 
       if (res?.success) {
         setResetSuccess(true);

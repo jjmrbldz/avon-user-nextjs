@@ -36,7 +36,7 @@ export default function OrderList({orders}:{orders: Order[] | null}) {
 
   const handleSubmit = async () => {
     setLoading(true)
-    console.log(formData);
+    // console.log(formData);
     if (!formData.productItemID || !formData.rateValue || formData.rateValue < 1 || !formData.comment.trim()) {
       toast.error('Stars and comment is required');
       setLoading(false);

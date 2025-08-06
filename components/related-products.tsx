@@ -7,7 +7,7 @@ import { ProductInterface } from "@/lib/types/Product";
 
 export default async function RelatedProducts({catID}: {catID: string}) {
   const relatedProducts = await getProduct({catID}) as ProductInterface[];
-  console.log('RElated products', relatedProducts)
+  // console.log('RElated products', relatedProducts)
   if (!relatedProducts) return;
 
   return (

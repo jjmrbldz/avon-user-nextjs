@@ -31,14 +31,14 @@ export default function ForgotPasswordForm() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(formData);
+    // console.log(formData);
     if (loading) return;
 
     setLoading(true);
     try {
 
       const res = await sendPasswordResetLink(formData.email);
-      console.log('password reset link res', res)
+      // console.log('password reset link res', res)
 
       if (res?.success) {
         setEmailSent(true);

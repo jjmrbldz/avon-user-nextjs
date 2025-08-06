@@ -5,7 +5,7 @@ import { ReviewsData } from '@/lib/types/Product';
 import StarRating from './star-rating';
 
 export function Reviews({reviews} : {reviews: ReviewsData[] | null}) {
-   console.log('reviews', reviews);
+  //  console.log('reviews', reviews);
   return (
     <section aria-labelledby="reviews-heading" className="mt-16 sm:mt-24">
       <h2 id="reviews-heading" className="text-lg font-medium text-gray-900">
