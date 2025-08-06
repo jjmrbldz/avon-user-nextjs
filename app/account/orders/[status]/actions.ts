@@ -158,7 +158,7 @@ export default async function submitReview(payload: ReviewFormProps): Promise<Ac
   const connection = await db.getConnection();
   try {
     const {productItemID, rateValue, comment} = payload;
-
+    await connection.beginTransaction();
     const [result] = await connection.query('INSERT INTO user_reviews (user_id, ordered_product_id, rating_value, comment) VALUES (?, ?, ?, ?)',
       [user.id, productItemID, rateValue, comment]
     );
@@ -166,6 +166,30 @@ export default async function submitReview(payload: ReviewFormProps): Promise<Ac
     await connection.commit();
     // revalidatePath("/account/orders/");
     return {message: 'Review submitted!', success: true}; 
+  } catch (error) {
+    await connection.rollback();
+    return {message: 'Failed', success: false}; 
+  } finally {
+    connection.release();
+  }
+}
+
+export async function cancelOrder(id: number) {
+  const user: Users = await ValidateToken();
+  if (!user) return {message: 'User not found!', success: false};
+
+  const connection = await db.getConnection();
+  try {
+    const [result] = await connection.query("SELECT * FROM shop_order WHERE id = ? AND order_status_id > 2", [id]);
+
+    if ((result as any[]).length > 0) return {message: 'Order already processed, please reload your page.', success: false}; 
+
+    await connection.beginTransaction();
+    await connection.query('UPDATE shop_order SET order_status_id = 5, updated_at = NOW() WHERE id = ?', [id]);
+
+    await connection.commit();
+    revalidatePath("/account/orders/");
+    return {message: 'Order cancelled.', success: true}; 
   } catch (error) {
     await connection.rollback();
     return {message: 'Failed', success: false}; 
