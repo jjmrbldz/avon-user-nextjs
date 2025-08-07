@@ -2,6 +2,7 @@
 
 import Button from "@/components/button";
 import Input from "@/components/input";
+import { normalizePHNumber } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -33,7 +34,7 @@ export default function Register() {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: name === "phoneNumber"? normalizePHNumber(value) : value,
     }));    
   };
 
@@ -91,7 +92,7 @@ export default function Register() {
           </div>
           <div className="">
             <div className="text-sm/6 font-medium">Phone number</div>
-            <Input name="phoneNumber" placeholder="e.g. 09129876543" type="tel" maxLength={11} pattern="[0-9]*" inputMode="numeric" onChange={handleChange} required />
+            <Input name="phoneNumber" placeholder="e.g. 9126547893" type="tel" minLength={10} maxLength={10} inputMode="numeric" value={formData.phoneNumber} onChange={handleChange} required />
           </div>
         </div>
         <div className="mb-4">

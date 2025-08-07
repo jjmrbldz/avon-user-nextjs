@@ -1,31 +1,33 @@
 'use client';
 
-import { sendPasswordResetLink } from "@/app/forgot-password/actions";
+import { sendPasswordResetOTP } from "@/app/forgot-password/actions";
 import Button from "@/components/button";
 import Input from "@/components/input";
-import { CheckCircleIcon } from "@heroicons/react/24/solid";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import Select from "../select";
+import { normalizePHNumber } from "@/lib/utils";
 
 interface FormData {
   email: string;
+  phone: string;
 }
 
 export default function ForgotPasswordForm() {
   const router = useRouter();
+  const [otpMethod, setOTPMethod] = useState<string | "email" | "sms">("email");
   const [formData, setFormData] = useState<FormData>({
     email: "",
+    phone: "",
   });
   const [loading, setLoading] = useState(false);
-  const [emailSent, setEmailSent] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: name === "phone"? normalizePHNumber(value) : value,
     }));    
   };
 
@@ -37,30 +39,14 @@ export default function ForgotPasswordForm() {
     setLoading(true);
     try {
 
-      const res = await sendPasswordResetLink(formData.email);
-      // console.log('password reset link res', res)
-
+      const res = await sendPasswordResetOTP(otpMethod, formData.email, formData.phone);
+      // console.log('SEND PASSWORD OTP', res)
       if (res?.success) {
-        setEmailSent(true);
-        toast.success(res?.message)
+        router.push(`/reset-password/${res.token}`)
+        toast.success(res?.message);
       } else {
         toast.error(res?.message)
       }
-      // const res = await fetch(`/api/login`, {
-      //   method: 'POST',
-      //   body: JSON.stringify(formData)
-      // });
-
-      // console.log(res);
-
-      // const data = await res.json()
-
-      // if (res.status === 200) {
-      //   // router.push('/');
-      //   window.location.href = '/'
-      // } else {
-      //   toast.error(data.message)
-      // }
 
     } catch (error) {
       console.error(error)
@@ -71,28 +57,26 @@ export default function ForgotPasswordForm() {
 
   return (
     <div className="mx-auto max-w-[500px] shadow-lg p-4">
-      {!emailSent ? (
-        <>
-          <div className="text-lg font-bold mb-4">Forgot your password?</div>
-          <p className="mb-4 text-sm">Enter your registered email address and we will send you a link to reset your password.</p>
-          <form onSubmit={submit}>
-            <div className="mb-4">
-              <div className="text-sm/6 font-medium">Email</div>
-              <Input name="email" type="email" minLength={6} onChange={handleChange} required />
-            </div>
-            <Button type="submit" label="Send link" loading={loading} />
-          </form>
-        </>
-      ) : (
-        <>
-          <div className="flex justify-center mb-2 text-green-500">
-            <CheckCircleIcon width={100} />
+      <div className="text-lg font-bold mb-4">Forgot your password?</div>
+      <p className="mb-4 text-sm">Select where we will send an OTP confirmation before we can reset your password, whether its email or phone number via SMS</p>
+      <div className="mb-4">
+        <div className="text-sm/6 font-medium">OTP Method</div>
+        <Select name="countryID" placeholder="Select Country" options={[{label: "Email", value: "email"}, {label: "Phone", value: "sms", disabled: true}]} value={otpMethod} onChange={(e) => setOTPMethod(e.target.value)} />
+      </div>
+      <form onSubmit={submit}>
+        {otpMethod === "email" ? (
+          <div className="mb-4">
+            <div className="text-sm/6 font-medium">Email</div>
+            <Input name="email" type="email" placeholder="Enter your email" minLength={6} value={formData.email} onChange={handleChange} required />
           </div>
-          <div className="text-lg text-center font-bold mb-4">Email sent!</div>
-          <p className="mb-8 text-neutral-500 text-center">Password reset link has been sent to your email and the link will be active for <strong>15 mins.</strong>, make sure to check your spam/junk folder.</p>
-          <Button type="button" label="← Go home" className="max-w-[200px] my-4 mx-auto" onClick={() => router.push('/')} />
-        </>
-      )}
+        ) : (
+          <div className="mb-4">
+            <div className="text-sm/6 font-medium">Phone</div>
+            <Input name="phone" type="tel" autoComplete="tel" placeholder="Enter your phone number without area code (e.g. 9126547893)" inputMode="numeric" minLength={10} maxLength={10} value={formData.phone} onChange={handleChange} required />
+          </div>
+        )}
+        <Button type="submit" label="Send OTP" loading={loading} />
+      </form>
     </div>
   )
 }

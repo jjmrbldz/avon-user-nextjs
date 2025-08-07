@@ -1,11 +1,9 @@
 'use client';
 
-import { sendPasswordResetLink } from "@/app/forgot-password/actions";
 import { resetPassword } from "@/app/reset-password/actions";
 import Button from "@/components/button";
 import Input from "@/components/input";
 import { CheckCircleIcon } from "@heroicons/react/24/solid";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -15,7 +13,13 @@ interface FormData {
   password: string;
 }
 
-export default function ResetPasswordForm({userID, token} : {userID: number, token: string}) {
+export default function ResetPasswordForm({
+  userID,  
+  token
+} : {
+  userID: number; 
+  token: string;
+}) {
   const router = useRouter();
   const [formData, setFormData] = useState<FormData>({
     userID: userID,
@@ -34,14 +38,13 @@ export default function ResetPasswordForm({userID, token} : {userID: number, tok
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // console.log(formData);
     if (loading) return;
 
     setLoading(true);
     try {
 
       const res = await resetPassword({token, ...formData});
-      // console.log('password reset res', res)
+      console.log('PASSWORD RESET RES', res)
 
       if (res?.success) {
         setResetSuccess(true);
@@ -56,6 +59,8 @@ export default function ResetPasswordForm({userID, token} : {userID: number, tok
       setLoading(false);
     }
   }
+
+   
 
   return (
     <div className="mx-auto max-w-[500px] shadow-lg p-4">

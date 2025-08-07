@@ -1,6 +1,6 @@
 
 
-export const verificationCodeEmailTemplate = (code: string) => (`
+export const verificationCodeEmailTemplate = (code: string, name: string, link?: string) => (`
   <html>
     <body style="margin:0; padding:0; background-color:#f7f7f7;">
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f7f7f7; padding: 30px 0;">
@@ -17,7 +17,7 @@ export const verificationCodeEmailTemplate = (code: string) => (`
               <!-- Message Body -->
               <tr>
                 <td style="padding:30px; color:#333333; font-size:16px; line-height:24px;">
-                  <p style="margin:0 0 15px 0;">Hi,</p>
+                  <p style="margin:0 0 15px 0;">Hi, , <strong>${name}</strong></p>
                   <p style="margin:0 0 15px 0;">
                     You're almost there! Please use the verification code below to complete your action.
                   </p>
@@ -29,7 +29,10 @@ export const verificationCodeEmailTemplate = (code: string) => (`
                   </p>
 
                   <p style="margin:30px 0 0 0;">
-                    This code will expire in 5 minutes. If you didn't request this, you can safely ignore this email.
+                    This code will expire in 5 minutes. ${link && (`Follow this <a href="${link}" target="_blank">link</a> to continue your session.`)}
+                  </p>
+                  <p style="margin:30px 0 0 0;">
+                    If you didn't request this, you can safely ignore this email.
                   </p>
 
                   <p style="margin:30px 0 0 0;">Thank you,<br />Avon E-Commerce Team</p>
@@ -143,3 +146,20 @@ export const passwordResetSuccessEmailTemplate = (name: string) => (`
     </body>
   </html>
 `);
+
+export function normalizePHNumber(value: string): string {
+
+  let digits = value.replace(/[^0-9]/g, "").trim();
+
+  if (digits.startsWith("0")) {
+    digits = digits.substring(1);
+  } else if (digits.startsWith("63")) {
+    digits = digits.substring(2);
+  }
+
+  return digits;
+}
+
+export function numberOnly(value: string) {
+  return value.replace(/[^0-9]/g, "").trim();
+}

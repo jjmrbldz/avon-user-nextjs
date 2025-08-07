@@ -125,7 +125,7 @@ export default function OrderList({orders}:{orders: Order[] | null}) {
         </div>
       </div>
       {(item.shippingInfo.statusID === 1 || item.shippingInfo.statusID === 2) && (
-        <Button label="CANCEL" className="bg-red-500 hover:bg-red-600 max-w-[100px] !rounded-sm !text-sm ml-auto" onClick={() => handleCancel(item.id)} />
+        <Button label="CANCEL" className="!bg-red-500 hover:!bg-red-600 max-w-[100px] !rounded-sm !text-sm ml-auto" onClick={() => handleCancel(item.id)} />
       )}
       {orderIndex == rateIndex && (
         <div className="">
