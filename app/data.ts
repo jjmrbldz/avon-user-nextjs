@@ -138,7 +138,7 @@ export const footerNavigation = {
     { name: "Sustainability", href: "#" },
     { name: "Press", href: "#" },
     { name: "Careers", href: "#" },
-    { name: "Terms & Conditions", href: "#" },
+    { name: "Terms & Conditions", href: "/terms-conditions" },
     { name: "Privacy", href: "#" },
   ],
   customerService: [
