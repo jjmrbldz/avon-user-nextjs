@@ -188,6 +188,7 @@ export async function sendSMS(recipient: string, message: string) {
       },
       body: new URLSearchParams({
         apikey: process.env.SEMAPHORE_API_KEY!,
+        sendername: process.env.SEMAPHORE_API_SENDERNAME!,
         number: recipient,
         message: message,
       }),
