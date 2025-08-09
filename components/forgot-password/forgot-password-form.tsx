@@ -61,7 +61,7 @@ export default function ForgotPasswordForm() {
       <p className="mb-4 text-sm">Select where we will send an OTP confirmation before we can reset your password, whether its email or phone number via SMS</p>
       <div className="mb-4">
         <div className="text-sm/6 font-medium">OTP Method</div>
-        <Select name="countryID" placeholder="Select Country" options={[{label: "Email", value: "email"}, {label: "Phone", value: "sms", disabled: true}]} value={otpMethod} onChange={(e) => setOTPMethod(e.target.value)} />
+        <Select name="countryID" placeholder="Select Country" options={[{label: "Email (recommended)", value: "email"}, {label: "Phone", value: "sms",}]} value={otpMethod} onChange={(e) => setOTPMethod(e.target.value)} />
       </div>
       <form onSubmit={submit}>
         {otpMethod === "email" ? (

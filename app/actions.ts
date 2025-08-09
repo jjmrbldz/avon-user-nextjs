@@ -176,3 +176,27 @@ export async function sendMail(recipient: string, subject: string, html: string)
     console.error(error);
   }
 }
+
+export async function sendSMS(recipient: string, message: string) {
+  
+  try {
+
+    const res = await fetch(process.env.SEMAPHORE_API_URL!, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        apikey: process.env.SEMAPHORE_API_KEY!,
+        number: recipient,
+        message: message,
+      }),
+    });
+    const data = await res.json();
+
+    console.log('SEND TEXT RESPONSE', data);
+
+  } catch (error) {
+    console.error(error);
+  }
+}

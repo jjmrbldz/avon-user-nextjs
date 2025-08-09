@@ -3,7 +3,7 @@
 import { db } from "@/lib/db";
 import { randomBytes } from "crypto";
 import bcrypt from "bcrypt";
-import { generateCode, sendMail } from "../actions";
+import { generateCode, sendMail, sendSMS } from "../actions";
 import { passwordResetEmailTemplate, verificationCodeEmailTemplate } from "@/lib/utils";
 
 export async function sendPasswordResetLink(email: string) {
@@ -122,7 +122,7 @@ export async function sendPasswordResetOTP(type: string, email: string, phone: s
       await connection.commit();
       
       if (type === "email") await sendMail(email, "OTP Confirmation to reset your password", verificationCodeEmailTemplate(otp, fName, resetLink));
-      if (type === "sms") await sendMail(email, "OTP Confirmation to reset your password", verificationCodeEmailTemplate(otp, fName, resetLink));
+      if (type === "sms") await sendSMS(phone, `Your one-time PIN is ${otp}. This code will be valid for five minutes. For your security, never share your OTP to anyone.`);
       
 
       return {
