@@ -78,16 +78,16 @@ export async function sendPasswordResetOTP(type: string, email: string, phone: s
       `, [
         type === "email" ? email : phone
       ]);
-
-      const userID = (accountResult as any[])[0].user_id;
-      const fName = (accountResult as any[])[0].first_name;
-
+      
       if ((accountResult as any[]).length === 0) {
         return {
           success: true,
           message: `OTP confirmation has been sent to your ${ type === "email" ? 'email, make sure to check your spam/junk folder.' : 'phone number.'}`,
         };
       }
+      
+      const userID = (accountResult as any[])[0].user_id;
+      const fName = (accountResult as any[])[0].first_name;
 
       const [resetExistResult] = await connection.execute(
         `SELECT * FROM password_resets 
