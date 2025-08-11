@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import Checkbox from "../checkbox";
 import Select, { SelectProps } from "../select";
 import { useRouter } from "next/navigation";
+import { philippineRegions } from "@/lib/constants";
 
 export default function AddressForm({
   data, 
@@ -93,14 +94,19 @@ export default function AddressForm({
           <div className="text-sm/6 font-medium">City</div>
           <Input name="city" type="text" value={formData.city} onChange={(e) => handleChange(e)} required />
         </div>
-        <div className="">
+        {/* <div className="">
           <div className="text-sm/6 font-medium">Region</div>
           <Input name="region" type="text" value={formData.region} onChange={(e) => handleChange(e)} required />
+        </div> */}
+         <div className="">
+          <div className="text-sm/6 font-medium mb-3">Region</div>
+          <Select name="region" placeholder="Select Region" options={philippineRegions} value={formData.region} onChange={(e) => handleChange(e)} />
         </div>
         <div className="">
           <div className="text-sm/6 font-medium">Postal Code</div>
           <Input name="postalCode" type="text" value={formData.postalCode} onChange={(e) => handleChange(e)} required />
         </div>
+       
         <div className="">
           <div className="text-sm/6 font-medium mb-3">Country</div>
           <Select name="countryID" placeholder="Select Country" options={countryOptions} value={formData.countryID} onChange={(e) => handleChange(e)} />

@@ -11,9 +11,10 @@ export interface SelectProps {
   onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
   placeholder?: string;
   disabled?: boolean;
+  required?: boolean;
 }
 
-export default function Select({ options, value, onChange, name, placeholder = 'Select an option', disabled = false }: SelectProps) {
+export default function Select({ options, value, onChange, name, placeholder = 'Select an option', disabled = false, required = false }: SelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const selectRef = React.useRef<HTMLSelectElement | null>(null);
 
@@ -30,7 +31,7 @@ export default function Select({ options, value, onChange, name, placeholder = '
 
   return (
     <div className="relative w-full">
-      <select ref={selectRef} name={name} style={{ display: "none" }} disabled={disabled}>
+      <select ref={selectRef} name={name} style={{ display: "none" }} disabled={disabled} required={required}>
         {options.map((opt) => (
           <option key={opt.value} value={opt.value} disabled={opt.disabled}>
             {opt.label}
