@@ -17,8 +17,8 @@ export async function sendPasswordResetLink(email: string) {
 
       if ((accountResult as any[]).length === 0) {
         return {
-          success: true,
-          message: "Password reset link has been sent to your email, make sure to check your spam/junk folder.",
+          success: false,
+          message: "User not found.",
         };
       }
 
