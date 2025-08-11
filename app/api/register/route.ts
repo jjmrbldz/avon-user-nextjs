@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     // Check if user already exists
     const [existingUsername] = await connection.query("SELECT * FROM users WHERE username = ?", [username]);
     const [existingEmailPhone] = await connection.query("SELECT * FROM user_contact WHERE email_address = ? OR phone_number = ?", 
-        [email, password]);
+        [email, phoneNumber]);
 
     if (Array.isArray(existingUsername) && existingUsername.length > 0) {
       return NextResponse.json({ message: "Username already taken" }, { status: 400 });
