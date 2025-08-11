@@ -83,11 +83,11 @@ export default function AddressForm({
         </div>
         <div className="">
           <div className="text-sm/6 font-medium">Address Line 1</div>
-          <Input name="adressLine1" type="text" value={formData.adressLine1} onChange={(e) => handleChange(e)} required />
+          <Input name="adressLine1" type="text" placeholder="(optional)" value={formData.adressLine1} onChange={(e) => handleChange(e)} />
         </div>
         <div className="">
           <div className="text-sm/6 font-medium">Address Line 2</div>
-          <Input name="adressLine2" type="text" value={formData.adressLine2} onChange={(e) => handleChange(e)} required />
+          <Input name="adressLine2" type="text" placeholder="(optional)" value={formData.adressLine2} onChange={(e) => handleChange(e)} />
         </div>
         <div className="">
           <div className="text-sm/6 font-medium">City</div>
