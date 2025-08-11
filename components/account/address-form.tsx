@@ -18,7 +18,7 @@ export default function AddressForm({
   data: UserAddress | null, 
   countryOptions: SelectProps['options'];
 }) {
-  // console.log('address', data)
+  console.log('address', data)
   const router = useRouter();
   const [formData, setFormData] = useState<AddressFormData>(
     data ?? {
@@ -58,10 +58,23 @@ export default function AddressForm({
     e.preventDefault();
     setLoading(true)
     console.log('PAYLOAD', {...formData, addressID: data?.addressID})
-    const res = await updateUserAddress({...formData, addressID: data?.addressID});
-    toast[res.success ? 'success' : 'error'](res.message);
-    if (res.success) router.push('/account/address');
-    setLoading(false);
+    try {
+      if (!formData.region) {
+        toast.error("Region is required.");
+        return;
+      } 
+      if (!philippineRegions.some(opt => opt.value === formData.region)) {
+        toast.error("Please update your region.");
+        return;
+      }
+      const res = await updateUserAddress({...formData, addressID: data?.addressID});
+      toast[res.success ? 'success' : 'error'](res.message);
+      if (res.success) router.push('/account/address');
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -100,11 +113,11 @@ export default function AddressForm({
         </div> */}
          <div className="">
           <div className="text-sm/6 font-medium mb-3">Region</div>
-          <Select name="region" placeholder="Select Region" options={philippineRegions} value={formData.region} onChange={(e) => handleChange(e)} />
+          <Select name="region" placeholder="Select Region" options={philippineRegions} value={formData.region} onChange={(e) => handleChange(e)} required />
         </div>
         <div className="">
           <div className="text-sm/6 font-medium">Postal Code</div>
-          <Input name="postalCode" type="text" value={formData.postalCode} onChange={(e) => handleChange(e)} required />
+          <Input name="postalCode" type="text" value={formData.postalCode} onChange={(e) => handleChange(e)} />
         </div>
        
         <div className="">

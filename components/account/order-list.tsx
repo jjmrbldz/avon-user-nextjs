@@ -124,7 +124,7 @@ export default function OrderList({orders}:{orders: Order[] | null}) {
           <NumberFormatter className="text-2xl text-violet-700 font-bold" value={item.orderTotal} prefix="₱ " />
         </div>
       </div>
-      {(item.shippingInfo.statusID === 1 || item.shippingInfo.statusID === 2) && (
+      {(item.shippingInfo.statusID === 1) && (
         <Button label="CANCEL" className="!bg-red-500 hover:!bg-red-600 max-w-[100px] !rounded-sm !text-sm ml-auto" onClick={() => handleCancel(item.id)} />
       )}
       {orderIndex == rateIndex && (

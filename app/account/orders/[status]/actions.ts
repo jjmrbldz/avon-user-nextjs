@@ -180,7 +180,7 @@ export async function cancelOrder(id: number) {
 
   const connection = await db.getConnection();
   try {
-    const [result] = await connection.query("SELECT * FROM shop_order WHERE id = ? AND order_status_id > 2", [id]);
+    const [result] = await connection.query("SELECT * FROM shop_order WHERE id = ? AND order_status_id > 1", [id]);
 
     if ((result as any[]).length > 0) return {message: 'Order already processed, please reload your page.', success: false}; 
 
