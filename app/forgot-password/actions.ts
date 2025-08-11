@@ -12,15 +12,15 @@ export async function sendPasswordResetLink(email: string) {
 
       const [accountResult] = await connection.query("SELECT user_id, first_name FROM user_contact WHERE email_address = ?", [email]);
 
-      const userID = (accountResult as any[])[0].user_id;
-      const fName = (accountResult as any[])[0].first_name;
-
       if ((accountResult as any[]).length === 0) {
         return {
           success: false,
           message: "User not found.",
         };
       }
+
+      const userID = (accountResult as any[])[0].user_id;
+      const fName = (accountResult as any[])[0].first_name;
 
       const [resetExistResult] = await connection.execute(
         `SELECT * FROM password_resets 
